@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisco del reino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e9cf8a;--ink:#ece4d2;--mute:#b8ae98;--beam:#f3dc95}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#050507;color:var(--ink);font:16px/1.5 'Alegreya Sans','Crimson Text',sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#fit{position:fixed;inset:0;overflow:hidden}
+#ui{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;transform-origin:center;background:linear-gradient(180deg,#0b0d14,#1a1a22 55%,#0a0a0c)}
+.hd{position:absolute;left:40px;right:40px;top:20px;display:flex;justify-content:space-between;align-items:center}
+.brand b{display:block;font:800 28px/1 'Alegreya SC',serif;letter-spacing:.08em;color:#f1e3bd}.brand span{font-size:15px;color:var(--mute)}
+.ghost{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid #8a7238;background:rgba(201,162,78,.12);font:700 17px 'Alegreya SC',serif;color:var(--ink)}
+.ghost:hover{background:rgba(201,162,78,.24)}
+.key{font:700 12px sans-serif;padding:2px 6px;border:1px solid #8a7238}
+.gold{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;font:700 18px 'Alegreya SC',serif;color:#2a1a04;background:linear-gradient(180deg,#f3dc95,#d2a646 55%,#9a6f1e);border:1px solid #f3dc95}
+.gold:hover{filter:brightness(1.08)}
+.beamG,.beamL{position:absolute;top:0;height:240px;transition:background .5s}
+.beamG{left:610px;width:60px;opacity:.55;filter:blur(6px);animation:hum 3s ease-in-out infinite}
+.beamL{left:637px;width:6px}
+@keyframes hum{50%{opacity:.3}}
+.ob{position:absolute;left:570px;top:330px;width:140px;height:390px;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);background:#2a2b2f url(basalt.jpg) center/300px repeat;box-shadow:inset 0 0 40px #000}
+.ob::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 40%,rgba(0,0,0,.6))}
+#glyphs{position:absolute;left:610px;top:370px;transition:stroke .5s}
+.cry{all:unset;cursor:pointer;position:absolute;left:540px;top:150px;width:200px;height:200px;transition:transform .2s}
+.cry:hover{transform:scale(1.04)}
+.cry span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1a04}
+.cry b{font:800 32px/1 'Alegreya SC',serif}.cry small{font:700 13px 'Alegreya Sans',sans-serif;margin-top:4px}
+#halo{transition:fill .5s}
+nav{position:absolute;left:40px;top:150px;display:flex;flex-direction:column;gap:10px}
+.rune{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;width:300px;height:76px;padding:0 18px;color:#cfc6b2;background:linear-gradient(90deg,rgba(40,42,48,.9),rgba(20,22,26,.6));border:1px solid #3c3a32;transition:border-color .15s,color .15s,box-shadow .15s}
+.rune:hover{border-color:#8a7238;color:#fff}
+.rune .gl{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid;transform:rotate(45deg);font:800 22px 'Alegreya SC',serif}
+.rune .gl i{transform:rotate(-45deg);font-style:normal}
+.rune b{display:block;font:800 21px/1 'Alegreya SC',serif}.rune small{display:block;margin-top:5px;font-size:14.5px;color:#a9a08c}
+.panel{position:absolute;left:880px;top:150px;width:360px;height:440px;padding:30px;background:linear-gradient(180deg,rgba(34,38,44,.92),rgba(16,18,22,.96));border:1px solid #4a4436;box-shadow:inset 0 1px 0 rgba(233,207,138,.12),0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px}
+.panel .bar{width:40px;height:4px;transition:background .5s}
+.panel h2{margin:0;font:800 38px/1 'Alegreya SC',serif;color:#f1e3bd}
+.panel p{margin:0;font-size:17.5px;line-height:1.55;color:#cfc6b2}
+.panel ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7;color:#cfc6b2}
+.panel .gold{margin-top:auto;align-self:flex-start}
+.in{animation:in .3s ease-out}@keyframes in{from{opacity:.2;transform:translateX(10px)}}
+.toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 20px;background:#14161a;border:1px solid #8a7238;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.modal{position:absolute;inset:0;background:rgba(5,5,7,.8);display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.box{width:760px;padding:30px 34px;background:linear-gradient(180deg,#262a31,#14161a);border:1px solid #4a4436;display:flex;flex-direction:column;gap:18px;animation:in .25s ease-out}
+.box h2{margin:0;font:800 32px/1 'Alegreya SC',serif;color:#f1e3bd}
+.tiers{display:flex;gap:14px}
+.tier{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid #4a4436;background:rgba(0,0,0,.25)}
+.tier b{font:800 22px 'Alegreya SC',serif;color:var(--gold)}.tier strong{font-size:20px}.tier span{font-size:15px;line-height:1.45;color:#cfc6b2}
+.tier[aria-pressed=true]{border-color:var(--gold);background:rgba(201,162,78,.16);box-shadow:0 0 0 1px var(--gold)}
+.closed{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:var(--mute)}
+#ui.off>*:not(.closed){visibility:hidden}#ui.off .closed{display:flex}
+.note{position:absolute;left:40px;bottom:16px;font-size:13px;color:#8f8775}
+</style>
+<div id="fit"><div id="ui">
+<svg width="1280" height="720" style="position:absolute;inset:0" aria-hidden="true"><g fill="#fff" opacity=".5"><circle cx="120" cy="80" r="1"/><circle cx="300" cy="140" r="1.2"/><circle cx="980" cy="90" r="1"/><circle cx="1150" cy="170" r="1.3"/><circle cx="760" cy="60" r="1"/><circle cx="460" cy="40" r="1"/><circle cx="1220" cy="60" r="1"/></g><polygon points="0,720 0,560 160,500 300,540 460,470 640,520 820,460 980,530 1120,480 1280,540 1280,720" fill="#121216"/><polygon points="0,720 0,640 200,610 420,650 640,620 860,655 1080,615 1280,645 1280,720" fill="#0a0a0c"/></svg>
+<div class="beamG" id="bg"></div><div class="beamL" id="bl"></div>
+
+<div class="hd"><div class="brand"><b>LOTR Guardian</b><span>Obelisco del reino</span></div><button class="ghost" id="close" type="button"><span class="key">F1</span>Cerrar</button></div>
+
+<div class="ob"></div>
+<svg id="glyphs" width="60" height="300" viewBox="0 0 60 300" fill="none" stroke="#f3dc95" stroke-width="2" opacity=".8" aria-hidden="true"><path d="M30 10v30M18 22h24M14 70l16 20 16-20M30 120v34M20 130l20 14M20 144l20-14M16 200h28M30 190v24M22 250l8-14 8 14"/></svg>
+
+<button class="cry" id="cry" type="button" aria-label="Donar">
+<svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true" style="position:absolute;inset:0"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e0b04e"/><stop offset="1" stop-color="#7a5010"/></linearGradient></defs><circle id="halo" cx="100" cy="100" r="96" fill="#f3dc95" opacity=".18"/><polygon points="100,8 168,100 100,192 32,100" fill="url(#gc)" stroke="#fff3c4" stroke-width="2"/><polygon points="100,8 100,192 32,100" fill="#000" opacity=".12"/></svg>
+<span><b>Donar</b><small>Encendé el obelisco</small></span>
+</button>
+
+<nav id="nav" aria-label="Secciones"></nav>
+<section class="panel" id="panel" aria-live="polite"></section>
+<div class="note">Tocá una runa o el cristal. F1 abre y cierra el menú. Precios y fechas de ejemplo.</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Elegí tu aporte"><div class="box">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Elegí tu aporte</h2><button class="ghost" id="mx" type="button" aria-label="Cerrar" style="width:44px;padding:0;justify-content:center">✕</button></div>
+<div class="tiers" id="tiers"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;color:#a9a08c">La recompensa llega a tu personaje al reconectar.</span><button class="gold" id="pay" type="button">Donar como Caballero</button></div>
+</div></div>
+
+<div class="closed"><div style="font:800 30px 'Alegreya SC',serif;color:#f1e3bd">Menú cerrado</div><button class="ghost" id="open" type="button"><span class="key">F1</span>Abrir el menú del reino</button></div>
+</div></div>
+
+<script>
+{
+const S = {
+  don:{t:'Donar',c:'#f3dc95',d:'Tu aporte enciende el obelisco: paga el servidor, los eventos y los mods.',b:['Escudero, Caballero o Rey','Recompensa al reconectar','Desde 5 USD'],a:'Elegir aporte'},
+  dis:{t:'Discord',i:'D',s:'La hermandad',c:'#8fa8ff',d:'Anuncios, alianzas y el canal de rol del reino.',b:['Avisos de eventos antes que nadie','Comercio entre tribus','Ayuda del staff'],a:'Abrir Discord'},
+  tie:{t:'Tienda',i:'T',s:'Kits y tesoros',c:'#ff8a6a',d:'Kits, criaturas y aspectos que llegan a tu personaje al reconectar.',b:['Kit del aventurero: 5 USD','Huevo de wyvern: 10 USD','Capa del guardián: 3 USD'],a:'Ver la tienda'},
+  eve:{t:'Eventos',i:'E',s:'Próximo: Evento Sillas',c:'#9fdc7e',d:'Carrera montada con premio para la tribu ganadora.',b:['Sábado 21:00','Premio: huevo de wyvern','Inscripción en Discord'],a:'Ver calendario'},
+  cam:{t:'Cambios',i:'C',s:'Parche 3.2',c:'#d8c07a',d:'Lo nuevo del último parche del servidor.',b:['F1 abre este menú','Contador de eventos en pantalla','Arreglo del cierre al conectar'],a:'Leer cambios'},
+  sop:{t:'Soporte',i:'S',s:'Pedí ayuda',c:'#b8b8c8',d:'Perdiste un dino o viste un error: abrí un ticket y un guardián te responde.',b:['Respuesta por Discord','Recuperación de dinos'],a:'Abrir ticket'}
+};
+const T = [{n:'Escudero',p:'5 USD',d:'Rango en Discord y un kit de bienvenida.'},{n:'Caballero',p:'10 USD',d:'Lo anterior, más una montura y un aspecto exclusivo.'},{n:'Rey',p:'25 USD',d:'Lo anterior, más tu nombre en el salón del reino.'}];
+const $ = id => document.getElementById(id);
+let sel = 'don', tier = 1, tt;
+const keys = ['dis','tie','eve','cam','sop'];
+function toast(m){ const e=$('toast'); e.textContent=m; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('on'),2200); }
+function render(){
+  const s = S[sel];
+  $('nav').innerHTML = keys.map(k => { const r=S[k], on=k===sel; return `<button class="rune" type="button" data-k="${k}" aria-pressed="${on}" style="${on?`color:#fff;border-color:${r.c};box-shadow:inset 3px 0 0 ${r.c}`:''}"><span class="gl" style="border-color:${r.c};color:${r.c}"><i>${r.i}</i></span><span><b>${r.t}</b><small>${r.s}</small></span></button>`; }).join('');
+  $('panel').innerHTML = `<div class="in" style="display:flex;flex-direction:column;gap:14px;height:100%"><div class="bar" style="background:${s.c}"></div><h2>${s.t}</h2><p>${s.d}</p><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul><button class="gold" type="button" id="act" style="margin-top:auto;align-self:flex-start">${s.a}</button></div>`;
+  const g = `linear-gradient(180deg,transparent,${s.c})`;
+  $('bg').style.background = g; $('bl').style.background = g;
+  $('glyphs').setAttribute('stroke', s.c); $('halo').setAttribute('fill', s.c);
+}
+function renderTiers(){
+  $('tiers').innerHTML = T.map((t,i)=>`<button class="tier" type="button" data-i="${i}" aria-pressed="${i===tier}"><b>${t.n}</b><strong>${t.p}</strong><span>${t.d}</span></button>`).join('');
+  $('pay').textContent = 'Donar como ' + T[tier].n;
+}
+function openDon(){ renderTiers(); $('modal').classList.add('on'); $('pay').focus(); }
+function closeDon(){ $('modal').classList.remove('on'); $('cry').focus(); }
+$('nav').addEventListener('click', e => { const b=e.target.closest('.rune'); if(b){ sel=b.dataset.k; render(); } });
+$('cry').addEventListener('click', () => { if(sel!=='don'){ sel='don'; render(); } openDon(); });
+$('panel').addEventListener('click', e => { if(e.target.id==='act'){ sel==='don' ? openDon() : toast(S[sel].a + ': acá se abriría el enlace real'); } });
+$('tiers').addEventListener('click', e => { const b=e.target.closest('.tier'); if(b){ tier=+b.dataset.i; renderTiers(); } });
+$('mx').addEventListener('click', closeDon);
+$('modal').addEventListener('click', e => { if(e.target.id==='modal') closeDon(); });
+$('pay').addEventListener('click', () => { closeDon(); toast('Gracias. Acá se abriría el pago del nivel ' + T[tier].n + '.'); });
+const toggle = () => $('ui').classList.toggle('off');
+$('close').addEventListener('click', toggle); $('open').addEventListener('click', toggle);
+addEventListener('keydown', e => {
+  if (e.key==='F1'){ e.preventDefault(); toggle(); }
+  else if (e.key==='Escape' && $('modal').classList.contains('on')) closeDon();
+  else if ((e.key==='ArrowDown'||e.key==='ArrowUp') && !$('modal').classList.contains('on')){
+    const list=['don',...keys]; let i=list.indexOf(sel); i=(i+(e.key==='ArrowDown'?1:list.length-1))%list.length; sel=list[i]; render(); e.preventDefault();
+  }
+});
+function fit(){ const k=Math.min(innerWidth/1280, innerHeight/720); $('ui').style.transform=`translate(-50%,-50%) scale(${k})`; }
+const ro = new ResizeObserver(fit); ro.observe(document.body);
+render(); fit();
+}
+</script>
+</body>
+</html>

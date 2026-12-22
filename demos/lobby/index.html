@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOTR Guardian, menú del reino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#f0c66a;--gold2:#fff0c0;--ink:#efe4c8;--mute:#b9ab8c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#030303;color:var(--ink);font:16px/1.45 'Cormorant Garamond',serif;overflow:hidden}
+button,a{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#fit{position:fixed;inset:0;overflow:hidden}
+#st{position:absolute;left:50%;top:50%;width:1280px;height:696px;overflow:hidden;transform-origin:center;background:#000 url(bg.jpg) 0 0/1280px 696px no-repeat}
+.hot{all:unset;cursor:pointer;position:absolute}
+.ban{background:url(bg.jpg) 0 0/1280px 696px no-repeat;transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .2s;clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%)}
+.ban:hover,.ban.on{transform:translateY(-7px);filter:brightness(1.2) drop-shadow(0 0 14px rgba(240,198,106,.8))}
+.ban.on{filter:brightness(1.3) drop-shadow(0 0 20px rgba(255,214,120,.95))}
+.lab{position:absolute;left:8px;right:8px;top:83px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 50%,#0b0e12 55%,rgba(11,14,18,0) 100%)}
+.lab b{font:800 15px/1 'Cinzel',serif;letter-spacing:.06em;color:#f6e3b0;text-shadow:0 0 8px rgba(240,198,106,.45),0 2px 2px #000}
+.lab small{margin-top:5px;font:600 13px/1.15 'Cormorant Garamond',serif;color:#cdbf9f}
+.ring{border-radius:50%;background:url(bg.jpg) 0 0/1280px 696px no-repeat}
+.ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,190,80,.0) 20%,rgba(255,200,90,.75) 30%,transparent 42%,transparent 70%,rgba(255,220,130,.6) 80%,transparent 92%);filter:blur(6px);mix-blend-mode:screen;animation:spin 6s linear infinite}
+.ring::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 40px 8px rgba(255,170,60,.45),inset 0 0 30px rgba(255,200,100,.35);animation:beat 2.6s ease-in-out infinite}
+.ring:hover{filter:brightness(1.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{50%{box-shadow:0 0 70px 16px rgba(255,180,70,.7),inset 0 0 40px rgba(255,220,130,.5)}}
+.ringtx{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 46% 26% at 50% 60%,#0a0806 70%,rgba(10,8,6,0) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.ringtx b{margin-top:34px;font:800 25px/1 'Cinzel',serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff6d8,#f0c66a 55%,#a8701c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #000)}
+.ringtx small{margin-top:4px;font:700 13px/1.1 'Cormorant Garamond',serif;color:#f3e1b2;text-shadow:0 1px 3px #000}
+.pill{position:absolute;display:flex;align-items:center;gap:10px;padding:0 14px;font:700 12.5px 'Cinzel',serif;letter-spacing:.08em;color:#f0d9a0;background:linear-gradient(90deg,rgba(10,10,10,.92),rgba(18,16,12,.92));text-transform:none}
+.sub{position:absolute;left:470px;top:114px;width:340px;height:20px;display:flex;align-items:center;justify-content:center;gap:12px;font:700 12px 'Cinzel',serif;letter-spacing:.32em;color:#e8cf8e;background:radial-gradient(ellipse,#06080b 60%,rgba(6,8,11,0))}
+.sub i{width:4px;height:4px;transform:rotate(45deg);background:#e8cf8e}
+.pop{position:absolute;width:240px;padding:14px 16px;background:linear-gradient(180deg,rgba(18,16,12,.97),rgba(8,7,5,.98));border:1px solid #b8913e;border-radius:6px;box-shadow:0 0 0 1px #000,0 14px 30px rgba(0,0,0,.7),0 0 24px rgba(240,198,106,.18);animation:pop .22s ease-out;z-index:5}
+.pop::before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:#14120d;border-left:1px solid #b8913e;border-top:1px solid #b8913e}
+.pop h3{margin:0;font:800 17px 'Cinzel',serif;color:var(--gold)}
+.pop p{margin:6px 0 10px;font-size:15.5px;line-height:1.35;color:#ddd0b2}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.gbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;font:800 13px 'Cinzel',serif;letter-spacing:.04em;color:#2a1604;background:linear-gradient(180deg,#fff0b8,#e6b04a 50%,#9a6414);border:1px solid #5a3a0a;border-radius:4px;box-shadow:inset 0 1px 0 #fff6d0,0 3px 8px rgba(0,0,0,.6)}
+.gbtn:hover{filter:brightness(1.1)}
+#car{position:absolute;left:82px;top:461px;width:1126px;height:164px;overflow:hidden;background:#060504}
+#trk{display:flex;gap:12px;height:100%;transition:transform .6s cubic-bezier(.3,.85,.3,1);cursor:grab;touch-action:pan-y}
+.card{flex:none;width:272px;height:100%;position:relative;border:1px solid #b8913e;border-radius:6px;overflow:hidden;background:#0a0806;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.card img{display:block;width:100%;height:112px;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+.card .tx{position:absolute;left:0;right:0;bottom:0;height:62px;padding:10px 14px 0 50px;background:linear-gradient(180deg,rgba(8,7,5,.75),#080705 40%)}
+.card .ic{position:absolute;left:14px;bottom:16px;width:24px;height:24px;color:#e8c46a}
+.card b{display:block;font:800 16px 'Cinzel',serif;letter-spacing:.05em;color:#f6e3b0}
+.card small{font-size:14.5px;color:#c9bb9a}
+.card:hover img{filter:saturate(1.15) brightness(1.12)}
+.arw{border-radius:50%}
+.arw:hover{box-shadow:0 0 18px rgba(240,198,106,.9)}
+#dots{position:absolute;left:530px;top:642px;width:230px;height:16px;display:flex;justify-content:center;align-items:center;gap:8px;background:radial-gradient(ellipse,#050505 60%,rgba(5,5,5,0))}
+#dots button{all:unset;cursor:pointer;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+#dots button[aria-current=true]{background:linear-gradient(90deg,#a8701c,#fff0b8,#a8701c)}
+.ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd68a;box-shadow:0 0 6px #ffb040;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(30px,-260px);opacity:0}}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.box{position:relative;width:720px;padding:28px 32px;background:linear-gradient(180deg,#16130d,#0a0806);border:2px solid #b8913e;border-radius:8px;box-shadow:0 0 0 1px #000,0 0 60px rgba(240,170,60,.25);animation:pop .25s ease-out}
+.box h2{margin:0;text-align:center;font:800 30px 'Cinzel',serif;background:linear-gradient(180deg,#fff6d8,#f0c66a 55%,#a8701c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.box .lead{text-align:center;margin:6px 0 18px;font-size:17px;color:#d8cba9}
+.tiers{display:flex;gap:12px}
+.tier{all:unset;cursor:pointer;flex:1;padding:16px;border:1px solid #5a4828;border-radius:6px;background:rgba(0,0,0,.35);text-align:center}
+.tier b{display:block;font:800 19px 'Cinzel',serif;color:var(--gold)}
+.tier strong{display:block;margin:4px 0;font:700 22px 'Cinzel',serif;color:#fff2cc}
+.tier span{font-size:15px;line-height:1.35;color:#cbbd9c}
+.tier[aria-pressed=true]{border-color:var(--gold);background:rgba(240,198,106,.12);box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(240,198,106,.25)}
+.x{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;font:700 20px serif;color:#e8c46a}
+.toast{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:10px 18px;background:#0e0c08;border:1px solid #b8913e;border-radius:6px;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.note{position:absolute;right:16px;bottom:6px;font-size:12px;color:#8a7d62}
+</style>
+<div id="fit"><div id="st">
+<div id="emb"></div>
+<div class="sub" aria-hidden="true"><i></i>El Señor de los Anillos<i></i></div>
+<button class="hot pill" type="button" id="acc" style="left:1103px;top:33px;height:34px;border:1px solid #b8913e;border-radius:6px;width:140px;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e8c46a" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7z"/></svg>Mi cuenta</button>
+<div id="bans"></div>
+<button class="hot ring" type="button" id="don" aria-label="Donar" style="left:562px;top:163px;width:162px;height:162px;background-position:-562px -163px"><span class="ringtx"><b>Donar</b><small>Apoyá al reino</small></span></button>
+<div id="pop"></div>
+<button class="hot pill" type="button" id="exp" style="left:122px;top:399px;width:356px;height:33px;border-radius:4px;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8c46a" stroke-width="2" aria-hidden="true"><path d="M5 19c6-1 10-6 12-14M9 15l-4 4M13 11l-6 2"/></svg>Explorá nuestros sistemas<span aria-hidden="true">›</span></button>
+<button class="hot pill" type="button" id="inf" style="left:786px;top:399px;width:244px;height:33px;border-radius:4px;justify-content:center"><svg width="16" height="14" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26 2 6l10 8 8-12 8 12 10-8-2 20z" fill="#e8c46a"/></svg>Información del servidor</button>
+<div class="pill" style="left:1046px;top:401px;width:112px;height:29px;border:1px solid #3f8a4a;border-radius:6px;justify-content:center;color:#bfe8b0"><span style="width:8px;height:8px;border-radius:50%;background:#5fd36a;box-shadow:0 0 8px #5fd36a"></span>En línea</div>
+<div id="car" aria-roledescription="carrusel" aria-label="Novedades"><div id="trk"></div></div>
+<button class="hot arw" type="button" id="prev" aria-label="Anterior" style="left:28px;top:521px;width:44px;height:44px"></button>
+<button class="hot arw" type="button" id="next" aria-label="Siguiente" style="left:1219px;top:521px;width:44px;height:44px"></button>
+<div id="dots"></div>
+<div class="note">Textos y precios de ejemplo</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Donar al reino"><div class="box">
+<button class="hot x" type="button" id="mx" aria-label="Cerrar">✕</button>
+<h2>Donar al reino</h2>
+<p class="lead">Tu aporte mantiene el servidor en pie y financia los eventos. La recompensa llega al reconectar.</p>
+<div class="tiers" id="tiers"></div>
+<div style="display:flex;justify-content:center;margin-top:18px"><button class="gbtn" type="button" id="pay" style="height:46px;padding:0 28px;font-size:16px">Donar como Caballero</button></div>
+</div></div>
+</div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const B = [
+  {k:'dis',t:'Discord',s:'Comunidad oficial',x:160,d:'Anuncios, alianzas y el canal de rol de la hermandad.',a:'Abrir Discord'},
+  {k:'tie',t:'Tienda',s:'Kits y beneficios',x:296,d:'Kits, criaturas y aspectos que llegan a tu personaje al reconectar.',a:'Ver la tienda'},
+  {k:'eve',t:'Eventos',s:'Agenda y actividades',x:428,d:'Evento Sillas este sábado a las 21:00, con premio para la tribu ganadora.',a:'Ver calendario'},
+  {k:'car',t:'Carreras',s:'Rutas y clasificación',x:749,d:'Carreras montadas por Ragnarok y la tabla de los mejores jinetes.',a:'Ver carreras'},
+  {k:'sop',t:'Soporte',s:'Tickets y ayuda',x:881,d:'¿Perdiste un dino o viste un error? Abrí un ticket y un guardián te responde.',a:'Abrir ticket'},
+  {k:'reg',t:'Reglas',s:'Normas del servidor',x:1013,d:'Rol, PvP, construcción y convivencia entre tribus.',a:'Leer reglas'}
+];
+const S = [
+  {t:'Temporada 6',s:'Comienza la nueva era',img:'c1.jpg',ic:'<path d="M12 3 21 20H3Z"/>'},
+  {t:'Temporada 5',s:'La gran final',img:'c2.jpg',ic:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7Z"/>'},
+  {t:'Torneo de arena',s:'Batallas PvP por la gloria',img:'c3.jpg',ic:'<path d="M4 4l16 16M20 4 4 20"/>'},
+  {t:'Pases épicos',s:'Contenido exclusivo',img:'c4.jpg',ic:'<path d="m12 3 2.6 5.6 6 .7-4.5 4 1.3 6L12 16.4 6.6 19.3l1.3-6-4.5-4 6-.7Z"/>'},
+  {t:'Feria del trueque',s:'Comercio entre tribus',img:'c2.jpg',ic:'<circle cx="12" cy="12" r="8"/>'},
+  {t:'Caza del alfa',s:'Jefe cooperativo',img:'c1.jpg',ic:'<path d="M12 3 21 20H3Z"/>'}
+];
+const T = [{n:'Escudero',p:'5 USD',d:'Rango en Discord y un kit de bienvenida.'},{n:'Caballero',p:'10 USD',d:'Lo anterior, más una montura y un aspecto exclusivo.'},{n:'Rey',p:'25 USD',d:'Lo anterior, más tu nombre en el salón del reino.'}];
+let sel = null, tier = 1, slide = 0, tt, auto;
+const toast = m => { const e=$('toast'); e.textContent=m; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('on'),2200); };
+
+$('bans').innerHTML = B.map(b => `<button class="hot ban" type="button" data-k="${b.k}" aria-pressed="false" style="left:${b.x}px;top:153px;width:118px;height:204px;background-position:-${b.x}px -153px"><span class="lab"><b>${b.t}</b><small>${b.s}</small></span></button>`).join('');
+function renderPop(){
+  document.querySelectorAll('.ban').forEach(e => { const on = e.dataset.k===sel; e.classList.toggle('on',on); e.setAttribute('aria-pressed',on); });
+  const b = B.find(x=>x.k===sel);
+  $('pop').innerHTML = b ? `<div class="pop" style="left:${Math.min(1030,Math.max(20,b.x+59-120))}px;top:368px"><h3>${b.t}</h3><p>${b.d}</p><button class="gbtn" type="button" id="act">${b.a}</button></div>` : '';
+}
+$('bans').addEventListener('click', e => { const b=e.target.closest('.ban'); if(!b) return; sel = sel===b.dataset.k ? null : b.dataset.k; renderPop(); });
+$('pop').addEventListener('click', e => { if(e.target.id==='act'){ const b=B.find(x=>x.k===sel); toast(b.a+': acá va tu enlace real'); } });
+document.addEventListener('click', e => { if(sel && !e.target.closest('.ban,.pop')){ sel=null; renderPop(); } });
+
+$('trk').innerHTML = S.map(s => `<div class="card"><img src="${s.img}" alt="" draggable="false"><div class="tx"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${s.ic}</svg><b>${s.t}</b><small>${s.s}</small></div></div>`).join('');
+const MAX = S.length - 4;
+function go(i){ slide=(i+MAX+1)%(MAX+1); $('trk').style.transform=`translateX(${-slide*284}px)`; $('dots').innerHTML=Array.from({length:MAX+1},(_,j)=>`<button type="button" aria-label="Grupo ${j+1}" aria-current="${j===slide}" data-i="${j}"></button>`).join(''); }
+$('prev').onclick = () => { go(slide-1); restart(); };
+$('next').onclick = () => { go(slide+1); restart(); };
+$('dots').addEventListener('click', e => { const d=e.target.closest('button'); if(d){ go(+d.dataset.i); restart(); } });
+let px=null; const car=$('car');
+car.addEventListener('pointerdown', e => { px=e.clientX; });
+addEventListener('pointerup', e => { if(px==null) return; const dx=e.clientX-px; px=null; if(dx<-40) go(slide+1); else if(dx>40) go(slide-1); restart(); });
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+function restart(){ clearInterval(auto); if(!mq.matches) auto=setInterval(()=>go(slide+1),5000); }
+mq.addEventListener && mq.addEventListener('change', restart);
+
+function renderTiers(){ $('tiers').innerHTML=T.map((t,i)=>`<button class="tier" type="button" data-i="${i}" aria-pressed="${i===tier}"><b>${t.n}</b><strong>${t.p}</strong><span>${t.d}</span></button>`).join(''); $('pay').textContent='Donar como '+T[tier].n; }
+$('don').onclick = () => { renderTiers(); $('modal').classList.add('on'); $('pay').focus(); };
+$('tiers').addEventListener('click', e => { const t=e.target.closest('.tier'); if(t){ tier=+t.dataset.i; renderTiers(); } });
+const close = () => { $('modal').classList.remove('on'); $('don').focus(); };
+$('mx').onclick = close;
+$('modal').addEventListener('click', e => { if(e.target.id==='modal') close(); });
+$('pay').onclick = () => { close(); toast('Gracias. Acá se abriría el pago del nivel '+T[tier].n+'.'); };
+$('acc').onclick = () => toast('Mi cuenta: acá iría el perfil del jugador');
+$('exp').onclick = () => toast('Explorá nuestros sistemas: acá iría la guía del servidor');
+$('inf').onclick = () => toast('Información del servidor: tasas, mods y horarios');
+addEventListener('keydown', e => { if(e.key==='Escape'){ if($('modal').classList.contains('on')) close(); else if(sel){ sel=null; renderPop(); } } });
+
+const em = [[300,420],[360,380],[520,430],[600,350],[680,420],[760,360],[900,430],[980,390],[220,360],[1080,420],[640,300],[460,320]];
+$('emb').innerHTML = em.map((p,i)=>`<span class="ember" style="left:${p[0]}px;top:${p[1]}px;animation-duration:${5+i%4}s;animation-delay:${(i*.7).toFixed(1)}s"></span>`).join('');
+
+function fit(){ const k=Math.min(1, innerWidth/1280, innerHeight/696); $('st').style.transform=`translate(-50%,-50%) scale(${k})`; }
+const ro = new ResizeObserver(fit); ro.observe(document.body);
+go(0); restart(); fit();
+}
+</script>
+</body>
+</html>

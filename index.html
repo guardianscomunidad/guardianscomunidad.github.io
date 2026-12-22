@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardians Comunidad, mods pagos y privados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070a;--ink:#efe4c8;--mute:#b3a688;--gold:#f0c66a;--gold2:#fff1c4;--line:#4a3c22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Cormorant Garamond',serif;overflow-x:clip}
+a{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:'Cinzel',serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.gt{background:linear-gradient(180deg,#fff6d8,#f0c66a 48%,#9a6414);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:4px;font:800 15px 'Cinzel',serif;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.btn.g{color:#241302;background:linear-gradient(180deg,#fff2c0,#e7b24c 48%,#9a6414);border:1px solid #4a2e06;box-shadow:inset 0 1px 0 #fff8dc,0 8px 24px rgba(0,0,0,.55),0 0 24px rgba(240,180,80,.25)}
+.btn.g:hover{filter:brightness(1.08)}
+.btn.o{color:var(--gold2);border:1px solid #b8913e;background:rgba(10,8,5,.55);backdrop-filter:blur(4px)}
+.btn.o:hover{background:rgba(240,198,106,.12)}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px}
+.orn i{height:1px;width:clamp(40px,10vw,120px);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(7,7,10,.92),rgba(7,7,10,.7));backdrop-filter:blur(8px);border-bottom:1px solid rgba(184,145,62,.25)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font:900 19px 'Cinzel',serif;letter-spacing:.14em;color:var(--gold2)}
+nav .links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav .links a{font:700 14px 'Cinzel',serif;letter-spacing:.1em;color:#d8c9a2;text-decoration:none}
+nav .links a:hover{color:var(--gold2)}
+nav .btn{min-height:40px;padding:0 18px;font-size:13px}
+</style>
+<nav><div class="wrap">
+<a class="brand" href="#top"><svg width="30" height="34" viewBox="0 0 100 112" aria-hidden="true"><path d="M50 2 96 14v38c0 30-22 48-46 58C26 100 4 82 4 52V14z" fill="#1a1208" stroke="#e0b04e" stroke-width="6"/><path d="M50 26v58M50 38c-8 0-14 6-18 12M50 38c8 0 14 6 18 12M50 56c-9 0-15 7-18 12M50 56c9 0 15 7 18 12" fill="none" stroke="#f0c66a" stroke-width="5" stroke-linecap="round"/></svg><b>GUARDIANS</b></a>
+<div class="links"><a href="#mods">Mods</a><a href="#como">Cómo conseguirlos</a><a class="btn g" href="https://discord.com" target="_blank" rel="noopener">Discord</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(820px,92vh);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
+.hero .art{position:absolute;inset:-4%;background:#07070a url(hero.jpg) center 30%/cover;filter:saturate(1.05) blur(1.2px);transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate;z-index:-2}
+@keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 50% at 50% 45%,rgba(7,7,10,.35),rgba(7,7,10,.82) 70%),linear-gradient(180deg,rgba(7,7,10,.6),transparent 30%,transparent 55%,var(--bg) 97%)}
+.hero .in{padding:110px 20px 170px}
+.hero .kick{font:700 clamp(12px,1.4vw,15px) 'Cinzel',serif;letter-spacing:.5em;color:#e6d29c;text-shadow:0 2px 8px #000}
+.hero h1{margin-top:18px;font:900 clamp(44px,9.5vw,128px)/.92 'Cinzel Decorative',serif;letter-spacing:.02em;filter:drop-shadow(0 6px 10px rgba(0,0,0,.85)) drop-shadow(0 0 40px rgba(240,170,60,.25))}
+.hero h1 span{display:block;font-size:.62em;letter-spacing:.12em}
+.hero .sub{margin-top:26px;font:800 clamp(17px,2.4vw,28px) 'Cinzel',serif;letter-spacing:.26em;color:var(--gold2);text-shadow:0 2px 10px #000}
+.hero p{max-width:640px;margin:22px auto 0;font-size:clamp(18px,1.9vw,21px);color:#e2d6b8;text-shadow:0 2px 8px #000}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.ember{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffd68a;box-shadow:0 0 8px #ffb040;animation:rise linear infinite;pointer-events:none;z-index:-1}
+@keyframes rise{from{transform:translate(0,0);opacity:0}10%{opacity:1}to{transform:translate(60px,-700px);opacity:0}}
+</style>
+<header class="hero" id="top">
+<div class="art" aria-hidden="true"></div>
+<div id="emb" aria-hidden="true"></div>
+<div class="in">
+<div class="kick">Servidores de ARK · Comunidad</div>
+<h1 class="gt">Guardians<span>Comunidad</span></h1>
+<div class="orn" style="margin-top:22px"><i></i><b></b><i></i></div>
+<div class="sub">Mods pagos y privados</div>
+<p>Mods hechos a mano para nuestra comunidad. Elegí un emblema, probá el demo como si estuvieras en el juego y descubrí qué hace cada uno.</p>
+<div class="cta"><a class="btn g" href="#mods">Ver los mods</a><a class="btn o" href="#como">Cómo conseguirlos</a></div>
+</div>
+</header>
+
+<style>
+#mods{position:relative;margin-top:-140px;z-index:3}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.em{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 14px 20px;border-radius:14px;background:linear-gradient(180deg,rgba(22,19,15,.88),rgba(10,9,7,.94));border:1px solid var(--line);backdrop-filter:blur(6px);box-shadow:0 20px 40px rgba(0,0,0,.6);transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .25s,box-shadow .25s}
+.em:hover{transform:translateY(-6px);border-color:#b8913e}
+.em[aria-current=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 24px 50px rgba(0,0,0,.7),0 0 50px rgba(240,198,106,.28)}
+.em[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;margin-left:-9px;transform:rotate(45deg);background:#0b0a08;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.medal{position:relative;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#3a3022,#0e0b08 72%);box-shadow:0 0 0 3px #1c150c,0 0 0 5px #a8823a,inset 0 0 20px rgba(0,0,0,.8);transition:box-shadow .3s}
+.medal::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(240,198,106,.35);animation:turn 30s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.em:hover .medal,.em[aria-current=true] .medal{box-shadow:0 0 0 3px #1c150c,0 0 0 5px #f0c66a,0 0 40px rgba(255,200,90,.5),inset 0 0 20px rgba(0,0,0,.8)}
+.em h3{font-size:19px;color:#f6e3b0;letter-spacing:.04em}
+.em small{font-size:15.5px;line-height:1.35;color:var(--mute)}
+.chip{display:inline-flex;padding:2px 12px;border-radius:999px;font:800 11px 'Cinzel',serif;letter-spacing:.1em}
+.chip.p{color:#241302;background:linear-gradient(180deg,#fff0b8,#e0a83a)}
+.chip.v{color:#e6dcff;background:rgba(80,60,130,.6);border:1px solid #7a6ab0}
+.chip.s{color:#bfb39a;border:1px dashed #5a4828}
+.em.off{cursor:default;opacity:.55}.em.off:hover{transform:none;border-color:var(--line)}
+</style>
+<section id="mods" class="wrap" aria-label="Elegí un mod">
+<div class="sel" id="sel"></div>
+</section>
+
+<style>
+.theater{position:relative;margin-top:44px;padding:60px 0 20px;background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(240,170,60,.09),transparent 70%)}
+.th-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.th-head .k{font:700 13px 'Cinzel',serif;letter-spacing:.32em;color:#cdb880}
+.th-head h2{margin-top:8px;font-size:clamp(34px,5vw,58px)}
+.th-head p{max-width:520px;margin:0;color:#d6c9a8;font-size:19px}
+.frame{position:relative;padding:14px;border-radius:12px;background:linear-gradient(180deg,#2a2114,#120d07);box-shadow:0 0 0 1px #000,0 0 0 2px #8a6a2a,0 40px 80px rgba(0,0,0,.75),0 0 80px rgba(240,170,60,.12)}
+.frame::before{content:"";position:absolute;inset:6px;border-radius:9px;border:1px solid rgba(240,198,106,.35);pointer-events:none}
+.corner{position:absolute;width:46px;height:46px;pointer-events:none}
+.corner path{fill:none;stroke:#f0c66a;stroke-width:2.5}
+.screen{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000 center/cover}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(0,0,0,.25),rgba(0,0,0,.72));transition:background .3s}
+.play:hover{background:radial-gradient(circle,rgba(0,0,0,.1),rgba(0,0,0,.6))}
+.play .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#fff2c0,#d9a640 55%,#7a4e10);box-shadow:0 0 0 6px rgba(0,0,0,.4),0 0 50px rgba(255,190,80,.6);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(0,0,0,.4),0 0 80px rgba(255,200,90,.9)}}
+.play b{font:800 clamp(15px,1.8vw,20px) 'Cinzel',serif;letter-spacing:.16em;color:var(--gold2);text-shadow:0 2px 8px #000}
+.hint{margin-top:14px;text-align:center;font-style:italic;color:#a89a7a;font-size:16.5px}
+</style>
+<section class="theater" id="theater"><div class="wrap">
+<div class="th-head"><div><div class="k">Demo jugable</div><h2 class="gt" id="tn"></h2></div><p id="tw"></p></div>
+<div class="frame">
+<svg class="corner" style="left:-6px;top:-6px" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29"/><path d="M10 43V18q0-8 8-8h25" opacity=".5"/></svg>
+<svg class="corner" style="right:-6px;top:-6px;transform:scaleX(-1)" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29"/><path d="M10 43V18q0-8 8-8h25" opacity=".5"/></svg>
+<svg class="corner" style="left:-6px;bottom:-6px;transform:scaleY(-1)" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29"/><path d="M10 43V18q0-8 8-8h25" opacity=".5"/></svg>
+<svg class="corner" style="right:-6px;bottom:-6px;transform:scale(-1,-1)" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29"/><path d="M10 43V18q0-8 8-8h25" opacity=".5"/></svg>
+<div class="screen" id="screen"></div>
+</div>
+<div class="hint" id="hint"></div>
+</div></section>
+
+<style>
+.explain{padding:56px 0 10px}
+.ex-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:30px 32px;border-radius:12px;background:linear-gradient(180deg,rgba(26,22,17,.95),rgba(11,10,8,.98));border:1px solid var(--line)}
+.panel h3{font-size:22px;color:var(--gold);letter-spacing:.04em}
+.panel .lead{margin:12px 0 0;font-size:20px;color:#e6dabd}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.feat{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid #2e261a}
+.feat svg{flex:none;margin-top:3px}
+.feat span{font-size:17px;line-height:1.35;color:#ddd0b2}
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.steps li{position:relative;padding:0 0 18px 52px;color:#ddd0b2;font-size:17.5px;line-height:1.4}
+.steps li::before{content:attr(data-n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px 'Cinzel',serif;color:#241302;background:linear-gradient(180deg,#fff0b8,#e0a83a);box-shadow:0 0 0 3px #1a1208}
+.steps li::after{content:"";position:absolute;left:16px;top:34px;bottom:2px;width:2px;background:linear-gradient(#a8823a,transparent)}
+.steps li:last-child::after{display:none}
+.req{margin-top:22px;padding-top:18px;border-top:1px solid #2e261a}
+.req ul{margin:10px 0 0;padding-left:20px;color:#cfc2a2;font-size:16.5px}
+</style>
+<section class="explain"><div class="wrap">
+<div class="ex-grid">
+<div class="panel"><h3>Qué hace</h3><p class="lead" id="what"></p><div class="feats" id="feats"></div></div>
+<div class="panel"><h3>Cómo funciona</h3><ol class="steps" id="steps"></ol><div class="req"><h3 style="font-size:17px">Requisitos</h3><ul id="req"></ul></div></div>
+</div>
+</div></section>
+
+<style>
+.buy{margin:56px auto 0;position:relative;overflow:hidden;border-radius:14px;padding:46px 34px;text-align:center;background:#0d0a07 url(hero.jpg) center 60%/cover;border:1px solid #8a6a2a;isolation:isolate}
+.buy::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,6,4,.82),rgba(8,6,4,.92))}
+.buy h2{font-size:clamp(26px,3.6vw,42px)}
+.buy p{max-width:620px;margin:14px auto 26px;color:#ddd0b2;font-size:19px}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:30px 0 0;text-align:left}
+.s3{padding:20px 22px;border-radius:10px;background:rgba(0,0,0,.45);border:1px solid #3a2e1a}
+.s3 b{display:block;font:800 17px 'Cinzel',serif;color:var(--gold)}
+.s3 span{color:#d4c7a6;font-size:17px}
+footer{margin-top:70px;padding:36px 20px 44px;text-align:center;border-top:1px solid #241d12;color:#8a7d62;font-size:15.5px}
+</style>
+<section class="wrap" id="como">
+<div class="buy">
+<div class="orn"><i></i><b></b><i></i></div>
+<h2 class="gt" style="margin-top:16px">¿Lo querés en tu servidor?</h2>
+<p>Cada mod se adapta a tu comunidad: tus textos, tus enlaces y tu estilo. El precio se consulta por Discord.</p>
+<div class="steps3">
+<div class="s3"><b>1 · Elegí</b><span>Probá los demos y elegí el mod que querés.</span></div>
+<div class="s3"><b>2 · Consultá</b><span>Escribinos por Discord y te pasamos el precio.</span></div>
+<div class="s3"><b>3 · Instalalo</b><span>Lo recibís privado por Steam Workshop, listo para tu servidor.</span></div>
+</div>
+<div style="margin-top:28px"><a class="btn g" href="https://discord.com" target="_blank" rel="noopener">Consultar por Discord</a></div>
+</div>
+</section>
+
+<footer>Guardians Comunidad · Los demos son simulaciones en el navegador de cómo se ve cada mod dentro de ARK. El demo de EventoAdmin está generado desde los widgets y la lógica del mod; los datos del evento son de ejemplo. Lobby y Obelisco son propuestas en desarrollo.</footer>
+
+<script>
+{
+const IC = {
+  evento:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/><circle cx="17" cy="18" r="3"/><path d="M17 16.5V18l1 .8"/></svg>',
+  lobby:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l3-2 3 2v11M13 21V6l3-3 3 3v15"/><path d="M15.5 10h1M15.5 14h1M7.5 13h1"/></svg>',
+  obelisco:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 6 12 10 9 6Z"/><path d="M10 11h4l2 10H8Z"/><path d="M12 13v2M11 17h2"/></svg>',
+  soon:'<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8a7a58" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  dot:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#f0c66a"/></svg>'
+};
+const MODS = [
+  {id:'evento',name:'EventoAdmin',sub:'Eventos con avisos, suscripción y portal por tandas',chip:['p','Pago'],demo:'demos/evento.html',prev:'prev_evento.jpg',
+   hint:'Usá la barra de abajo: "Jugador" (F1) abre la ventana del jugador y "Admin" (E) abre el panel del Tablón. Con x60 el tiempo corre más rápido. Probá Iniciar ya, Abrir portal y anotarte.',
+   tag:'Organizá eventos que tus jugadores no se pierden.',
+   what:'Un evento a la vez, manejado por el admin desde el Tablón. Los jugadores ven el cartel con la cuenta regresiva, abren la ventana con F1, se suscriben y se anotan al portal, que los teletransporta por tandas al lugar del evento. Las pantallas del demo están generadas a partir de los widgets del mod: mismas posiciones, colores y textos.',
+   feats:['Cartel abajo al centro: «EVENTO - EMPIEZA EN / TERMINA EN hh:mm:ss»','Avisos en pantalla a los 30, 15, 5 y 1 minuto (se pueden apagar)','Ventana del jugador con F1: información, lugar, requisitos y cuenta regresiva','Suscripción: los suscriptos ven el haz de luz al empezar','Portal por tandas de 5, 10 o 20 jugadores cada 30 s, 60 s o 2 min, con máximo ajustable (40 por defecto)','Aviso 10 s antes de tu tanda: quieto, a pie y fuera de combate','Anti-combate ajustable (30 s por defecto)','«Volver a mi lugar» durante 10 minutos después del teleport','Panel admin en una sola pantalla: Evento, Horario, Opciones, Portal, Estado y Registro','Doble toque para Terminar, Cancelar y devolver a todos','Duplicar evento, nuevo borrador y registro de las últimas acciones'],
+   how:['El admin abre el panel desde el Tablón (E) y escribe el evento','Elige cuándo empieza, cuánto dura y los avisos, y marca el lugar','Publica: a todos les aparece el cartel con la cuenta regresiva','Los jugadores abren la ventana con F1, se suscriben y se anotan al portal','Al empezar, los suscriptos ven el haz de luz y el portal los lleva por tandas','Al terminar, cada uno puede volver a su base una vez'],
+   req:['ARK: Survival Evolved, servidor dedicado','Licencia por servidor (contraseña en la configuración del servidor)','Entrega privada por Steam Workshop']},
+  {id:'lobby',name:'Lobby del Reino',sub:'Propuesta de diseño · en desarrollo',chip:['s','En desarrollo'],demo:'demos/lobby/index.html',prev:'prev_lobby.jpg',
+   hint:'Tocá las banderas, el anillo Donar y las flechas del carrusel.',
+   tag:'Propuesta de diseño: todavía no está en el juego.',
+   what:'Propuesta de diseño para el menú de bienvenida que se abriría con F1. Este demo muestra cómo se vería; el mod todavía se está construyendo y puede cambiar.',
+   feats:['Estandartes para Discord, Tienda, Eventos, Carreras, Soporte y Reglas','Anillo Donar central','Carrusel de novedades','Todo sujeto a cambios hasta que se construya'],
+   how:['Diseño en revisión','Construcción en el Dev Kit cuando se apruebe','Pruebas en el servidor'],
+   req:['ARK: Survival Evolved','Arte y textos adaptados a tu comunidad','Entrega privada por Steam Workshop']},
+  {id:'obelisco',name:'Menú Obelisco',sub:'Propuesta de diseño · en desarrollo',chip:['s','En desarrollo'],demo:'demos/obelisco/index.html',prev:'prev_obelisco.jpg',
+   hint:'Tocá las runas y el cristal, o usá las flechas del teclado.',
+   tag:'Propuesta de diseño: todavía no está en el juego.',
+   what:'Propuesta de diseño alternativa para el menú F1. Este demo muestra cómo se vería; todavía no está en el juego.',
+   feats:['Runas por sección','Cristal Donar central','Todo sujeto a cambios hasta que se construya'],
+   how:['Diseño en revisión','Se elige entre esta propuesta y el Lobby del Reino'],
+   req:['ARK: Survival Evolved','Entrega privada por Steam Workshop']}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id, scroll){
+  const m = MODS.find(x=>x.id===id) || MODS[0];
+  $('sel').innerHTML = MODS.map(x=>`<button class="em" type="button" data-id="${x.id}" aria-current="${x.id===m.id}"><span class="medal">${IC[x.id]}</span><h3>${esc(x.name)}</h3><small>${esc(x.sub)}</small><span class="chip ${x.chip[0]}">${x.chip[1]}</span></button>`).join('')
+    + `<div class="em off"><span class="medal">${IC.soon}</span><h3>Próximamente</h3><small>Nuevos mods en desarrollo</small><span class="chip s">En camino</span></div>`;
+  $('tn').textContent = m.name; $('tw').textContent = m.tag; $('hint').textContent = m.hint;
+  $('screen').style.backgroundImage = `url(${m.prev})`;
+  $('screen').innerHTML = `<button class="play" type="button" id="play" aria-label="Probar el demo de ${esc(m.name)}"><span class="ring"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a1604"/></svg></span><b>Probar el demo</b></button>`;
+  $('play').onclick = () => { $('screen').innerHTML = `<iframe src="${m.demo}" title="Demo de ${esc(m.name)}"></iframe>`; };
+  $('what').textContent = m.what;
+  $('feats').innerHTML = m.feats.map(f=>`<div class="feat">${IC.dot}<span>${esc(f)}</span></div>`).join('');
+  $('steps').innerHTML = m.how.map((f,i)=>`<li data-n="${i+1}">${esc(f)}</li>`).join('');
+  $('req').innerHTML = m.req.map(f=>`<li>${esc(f)}</li>`).join('');
+  if (scroll) $('theater').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+}
+$('sel').addEventListener('click', e => { const b=e.target.closest('.em[data-id]'); if(!b) return; if(location.hash!=='#'+b.dataset.id) location.hash=b.dataset.id; else show(b.dataset.id,true); });
+addEventListener('hashchange', () => { const h=location.hash.slice(1); if(MODS.some(m=>m.id===h)) show(h,true); });
+const h0 = location.hash.slice(1); show(MODS.some(m=>m.id===h0)?h0:'evento', false);
+$('emb').innerHTML = Array.from({length:16},(_,i)=>`<span class="ember" style="left:${(i*6.3+4)%100}%;animation-duration:${7+i%6}s;animation-delay:${(i*.55).toFixed(2)}s"></span>`).join('');
+}
+</script>
+</body>
+</html>

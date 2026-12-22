@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EventoAdmin, demo fiel al mod</title>
+<style>
+@font-face{font-family:UERoboto;src:url(Roboto.ttf) format("truetype");font-weight:100 900}
+html,body{margin:0;height:100%;background:#0d0d0f;overflow:hidden}
+#fit{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;
+  font-family:UERoboto,Roboto,Arial,sans-serif;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#5d646b 0%,#3c4147 55%,#24272b 100%)}
+#bgnote{position:absolute;right:24px;bottom:22px;color:rgba(255,255,255,.35);font:500 18px UERoboto,Arial}
+.layer{position:absolute;inset:0;width:1920px;height:1080px;z-index:0;isolation:isolate}
+.layer.off{display:none}
+.w{line-height:1.172;box-sizing:border-box}
+.w{pointer-events:none}.Button,.EditableTextBox{pointer-events:auto;cursor:pointer}
+.EditableTextBox input{width:100%;height:100%;box-sizing:border-box;border:1px solid #9a9a9a;border-radius:2px;
+  background:#f4f4f4;color:#111;font-family:UERoboto,Arial;padding:0 6px;outline:none}
+/* aviso nativo de ARK (aproximación) */
+#sotf{position:absolute;left:0;right:0;top:170px;text-align:center;pointer-events:none;z-index:50}
+#sotf div{display:inline-block;font:700 30px UERoboto,Arial;text-shadow:0 2px 3px #000,0 0 8px rgba(0,0,0,.8);
+  padding:0 40px;max-width:1500px;transition:opacity .4s}
+/* controles del demo, fuera del juego */
+#ctl{position:absolute;left:24px;bottom:16px;z-index:80;display:flex;align-items:center;gap:10px;
+  background:rgba(10,10,12,.82);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 12px;
+  font:500 17px UERoboto,Arial;color:#ddd}
+#ctl b{font-size:13px;letter-spacing:.06em;color:#9a9a9a;font-weight:600}
+#ctl button{font:600 17px UERoboto,Arial;background:#2a2d31;color:#eee;border:1px solid #4a4f55;border-radius:6px;
+  padding:8px 10px;text-align:left;cursor:pointer}
+#ctl button:hover{background:#363a3f}
+#ctl button:focus-visible{outline:2px solid #f0c66a;outline-offset:2px}
+#ctl small{color:#8d8d8d;font-size:14px;line-height:1.35}
+#ctl .row{display:flex;gap:6px}
+#ctl .on{background:#5b4a1d;border-color:#a8873a}
+</style></head>
+<body>
+<div id="fit"><div id="stage">
+  <div id="bgnote">Fondo neutro. En el juego, detrás se ve tu partida.</div>
+  <div class="layer off" id="L-pill"><div id="p-CanvasPanel_339" data-w="CanvasPanel_339" class="w CanvasPanel" style="position:absolute">
+<div id="p-J_Root" data-w="J_Root" class="w CanvasPanel" style="position:absolute;left:0.00px;top:844.00px;width:1920.00px;height:1080.00px;z-index:0">
+<div id="p-J_BCerrar_F_B" data-w="J_BCerrar_F_B" class="w Image" style="position:absolute;left:730.00px;top:8.00px;width:460.00px;height:46.00px;z-index:1;display:none;background:rgba(218,173,97,1)"></div>
+<div id="p-J_BVol_F_B" data-w="J_BVol_F_B" class="w Image" style="position:absolute;left:584.00px;top:790.00px;width:752.00px;height:46.00px;z-index:1;display:none;background:rgba(138,90,24,1)"></div>
+<div id="p-J_BCerrar_F" data-w="J_BCerrar_F" class="w Image" style="position:absolute;left:732.00px;top:10.00px;width:456.00px;height:42.00px;z-index:2;display:none;background:rgba(41,31,22,0.96)"></div>
+<div id="p-J_BVol_F" data-w="J_BVol_F" class="w Image" style="position:absolute;left:585.00px;top:791.00px;width:750.00px;height:44.00px;z-index:2;display:none;background:rgba(74,48,24,1)"></div>
+<div id="p-J_BTP_F" data-w="J_BTP_F" class="w Image" style="position:absolute;left:584.00px;top:696.00px;width:330.00px;height:54.00px;z-index:2;display:none;background:rgba(47,122,74,1)"></div>
+<div id="p-J_TitC" data-w="J_TitC" class="w CanvasPanel" style="position:absolute;left:0.00px;top:0.00px;width:1920.00px;height:1080.00px;z-index:3;display:none">
+<div id="p-J_Titulo" data-w="J_Titulo" class="w TextBlock" style="position:absolute;left:817.00px;top:152.00px;width:286.00px;height:32.00px;z-index:0;transform:rotate(0deg) scale(2.727,2.727);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">SIN EVENTO</div>
+</div>
+<div id="p-J_Pie" data-w="J_Pie" class="w TextBlock" style="position:absolute;left:497.20px;top:940.00px;width:925.50px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(0.886,0.886);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(138,106,64,1);text-align:center;white-space:pre">- Desarrollador Altair -</div>
+<div id="p-J_Msg" data-w="J_Msg" class="w TextBlock" style="position:absolute;left:592.50px;top:845.00px;width:735.10px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(127,230,138,1);text-align:center;white-space:pre"></div>
+<div id="p-J_BVol_T" data-w="J_BVol_T" class="w TextBlock" style="position:absolute;left:596.40px;top:790.50px;width:727.30px;height:45.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">VOLVER A MI LUGAR (10 MIN)</div>
+<div id="p-J_Nota" data-w="J_Nota" class="w TextBlock" style="position:absolute;left:584.00px;top:756.00px;width:787.40px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(243,176,160,1);text-align:left;white-space:pre">Bajate del dino antes de tu tanda. Sin combate en los ultimos 30 s.</div>
+<div id="p-J_TPEst" data-w="J_TPEst" class="w TextBlock" style="position:absolute;left:944.30px;top:696.60px;width:377.30px;height:52.80px;z-index:3;display:none;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:center;white-space:pre-wrap">El portal todavia no esta abierto</div>
+<div id="p-J_BTP_T" data-w="J_BTP_T" class="w TextBlock" style="position:absolute;left:610.10px;top:699.70px;width:277.80px;height:46.60px;z-index:3;display:none;font-size:17.33px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ANOTARME AL TELEPORT</div>
+<div id="p-J_LTP" data-w="J_LTP" class="w TextBlock" style="position:absolute;left:584.00px;top:666.00px;width:525.10px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">PORTAL AL EVENTO</div>
+<div id="p-J_SusD" data-w="J_SusD" class="w TextBlock" style="position:absolute;left:930.00px;top:600.80px;width:425.10px;height:52.40px;z-index:3;display:none;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap">Veras el haz de luz al empezar.</div>
+<div id="p-J_BSus_T" data-w="J_BSus_T" class="w TextBlock" style="position:absolute;left:610.10px;top:605.40px;width:277.80px;height:43.10px;z-index:3;display:none;font-size:17.33px;font-weight:700;color:rgba(255,249,237,1);text-align:center;white-space:pre">SUSCRIBIRME</div>
+<div id="p-J_LSus" data-w="J_LSus" class="w TextBlock" style="position:absolute;left:584.00px;top:572.00px;width:525.10px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">SUSCRIPCION</div>
+<div id="p-J_Req" data-w="J_Req" class="w TextBlock" style="position:absolute;left:986.00px;top:496.40px;width:308.00px;height:53.20px;z-index:3;display:none;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="p-J_LReq" data-w="J_LReq" class="w TextBlock" style="position:absolute;left:972.00px;top:458.00px;width:254.20px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">REQUISITOS</div>
+<div id="p-J_Lug" data-w="J_Lug" class="w TextBlock" style="position:absolute;left:598.00px;top:496.40px;width:308.00px;height:53.20px;z-index:3;display:none;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="p-J_LLug" data-w="J_LLug" class="w TextBlock" style="position:absolute;left:584.00px;top:458.00px;width:254.20px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">LUGAR</div>
+<div id="p-J_Info" data-w="J_Info" class="w TextBlock" style="position:absolute;left:598.00px;top:363.30px;width:663.60px;height:73.30px;z-index:3;display:none;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="p-J_LInfo" data-w="J_LInfo" class="w TextBlock" style="position:absolute;left:584.00px;top:322.00px;width:525.10px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">INFORMACION</div>
+<div id="p-J_TInf" data-w="J_TInf" class="w TextBlock" style="position:absolute;left:754.70px;top:278.00px;width:410.60px;height:26.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(205,169,120,1);text-align:center;white-space:pre"></div>
+<div id="p-J_TVal" data-w="J_TVal" class="w TextBlock" style="position:absolute;left:893.00px;top:244.00px;width:133.90px;height:32.00px;z-index:3;display:none;transform:rotate(0deg) scale(3.136,3.136);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">--:--:--</div>
+<div id="p-J_TLab" data-w="J_TLab" class="w TextBlock" style="position:absolute;left:788.90px;top:208.00px;width:342.30px;height:28.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.227,1.227);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:center;white-space:pre">EMPIEZA EN</div>
+<div id="p-J_Tit" data-w="J_Tit" class="w TextBlock" style="position:absolute;left:817.00px;top:156.50px;width:286.00px;height:19.10px;z-index:3;display:none;transform:rotate(0deg) scale(2.727,2.727);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre"></div>
+<div id="p-J_Cab" data-w="J_Cab" class="w TextBlock" style="position:absolute;left:606.20px;top:109.00px;width:707.50px;height:30.00px;z-index:3;display:none;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:center;white-space:pre">EVENTO DEL SERVIDOR</div>
+<div id="p-J_BVol" data-w="J_BVol" class="w Button" style="position:absolute;left:584.00px;top:790.00px;width:752.00px;height:46.00px;z-index:4;display:none;cursor:pointer;background:transparent"></div>
+<div id="p-J_BTP" data-w="J_BTP" class="w Button" style="position:absolute;left:584.00px;top:696.00px;width:330.00px;height:54.00px;z-index:4;display:none;cursor:pointer;background:transparent"></div>
+<div id="p-J_BSus" data-w="J_BSus" class="w Button" style="position:absolute;left:584.00px;top:602.00px;width:330.00px;height:50.00px;z-index:4;display:none;cursor:pointer;background:transparent"></div>
+<div id="p-J_Win" data-w="J_Win" class="w Image" style="position:absolute;left:839.90px;top:106.00px;width:240.30px;height:24.00px;z-index:10;background:rgba(239,206,139,1)"></div>
+<div id="p-J_Win_B" data-w="J_Win_B" class="w Image" style="position:absolute;left:835.00px;top:110.20px;width:250.00px;height:15.60px;z-index:10;background:rgba(239,206,139,1)"></div>
+<div id="p-J_Dim" data-w="J_Dim" class="w Image" style="position:absolute;left:837.40px;top:108.10px;width:245.10px;height:19.80px;z-index:10;background:rgba(239,206,139,1)"></div>
+<div id="p-J_BxReq" data-w="J_BxReq" class="w Image" style="position:absolute;left:838.80px;top:109.30px;width:242.40px;height:17.40px;z-index:11;background:rgba(29,22,16,1)"></div>
+<div id="p-J_Tm" data-w="J_Tm" class="w Image" style="position:absolute;left:841.20px;top:107.20px;width:237.50px;height:21.60px;z-index:11;background:rgba(29,22,16,1)"></div>
+<div id="p-J_Tm_B" data-w="J_Tm_B" class="w Image" style="position:absolute;left:836.40px;top:111.40px;width:247.20px;height:13.20px;z-index:11;background:rgba(29,22,16,1)"></div>
+<div id="p-J_BxReq_B" data-w="J_BxReq_B" class="w Image" style="position:absolute;left:843.00px;top:108.70px;width:234.00px;height:18.60px;z-index:12;background:rgba(221,188,124,1)"></div>
+<div id="p-J_BxLug" data-w="J_BxLug" class="w Image" style="position:absolute;left:838.10px;top:112.90px;width:243.80px;height:10.20px;z-index:12;background:rgba(221,188,124,1)"></div>
+<div id="p-J_BxLug_B" data-w="J_BxLug_B" class="w Image" style="position:absolute;left:840.60px;top:110.80px;width:238.90px;height:14.40px;z-index:12;background:rgba(221,188,124,1)"></div>
+<div id="p-J_BxTP" data-w="J_BxTP" class="w Image" style="position:absolute;left:841.20px;top:111.40px;width:237.50px;height:13.20px;z-index:13;background:rgba(48,38,27,1)"></div>
+<div id="p-J_BxInfo" data-w="J_BxInfo" class="w Image" style="position:absolute;left:843.70px;top:109.30px;width:232.60px;height:17.40px;z-index:13;background:rgba(48,38,27,1)"></div>
+<div id="p-J_BxInfo_B" data-w="J_BxInfo_B" class="w Image" style="position:absolute;left:838.80px;top:113.50px;width:242.40px;height:9.00px;z-index:13;background:rgba(48,38,27,1)"></div>
+<div id="p-J_BxTP_B" data-w="J_BxTP_B" class="w Image" style="position:absolute;left:795.00px;top:113.50px;width:9.00px;height:9.00px;z-index:14;display:none;transform:rotate(45.0deg) scale(1,1);transform-origin:50% 50%;background:rgba(250,209,129,1)"></div>
+<div id="p-J_BSus_F" data-w="J_BSus_F" class="w Image" style="position:absolute;left:1116.00px;top:113.50px;width:9.00px;height:9.00px;z-index:14;display:none;transform:rotate(45.0deg) scale(1,1);transform-origin:50% 50%;background:rgba(250,209,129,1)"></div>
+<div id="p-J_BCerrar_T" data-w="J_BCerrar_T" class="w TextBlock" style="position:absolute;left:835.00px;top:111.00px;width:250.00px;height:16.00px;z-index:15;font-size:13.33px;font-weight:700;color:rgba(255,229,173,1);text-align:center;white-space:pre">EVENTO</div>
+<div id="p-J_BCerrar" data-w="J_BCerrar" class="w Button" style="position:absolute;left:780.00px;top:8.00px;width:360.00px;height:40.00px;z-index:16;display:none;cursor:pointer;background:transparent"></div>
+</div>
+</div>
+</div>
+  <div class="layer off" id="L-jug"><div id="j-CanvasPanel_339" data-w="CanvasPanel_339" class="w CanvasPanel" style="position:absolute">
+<div id="j-J_Root" data-w="J_Root" class="w CanvasPanel" style="position:absolute;left:0.00px;top:0.00px;width:1920.00px;height:1080.00px;z-index:0">
+<div id="j-J_Dim" data-w="J_Dim" class="w Image" style="position:absolute;left:-4000.00px;top:-4000.00px;width:9920.00px;height:9080.00px;z-index:-1;background:rgba(0,0,0,0.55)"></div>
+<div id="j-J_Win_B" data-w="J_Win_B" class="w Image" style="position:absolute;left:550.00px;top:90.00px;width:820.00px;height:900.00px;z-index:0;background:rgba(239,159,39,1)"></div>
+<div id="j-J_BCerrar_F_B" data-w="J_BCerrar_F_B" class="w Image" style="position:absolute;left:584.00px;top:880.00px;width:752.00px;height:50.00px;z-index:1;background:rgba(138,90,24,1)"></div>
+<div id="j-J_BVol_F_B" data-w="J_BVol_F_B" class="w Image" style="position:absolute;left:584.00px;top:790.00px;width:752.00px;height:46.00px;z-index:1;background:rgba(138,90,24,1)"></div>
+<div id="j-J_BxTP_B" data-w="J_BxTP_B" class="w Image" style="position:absolute;left:930.00px;top:696.00px;width:406.00px;height:54.00px;z-index:1;background:rgba(138,90,24,1)"></div>
+<div id="j-J_BxReq_B" data-w="J_BxReq_B" class="w Image" style="position:absolute;left:972.00px;top:488.00px;width:364.00px;height:70.00px;z-index:1;background:rgba(138,90,24,1)"></div>
+<div id="j-J_BxLug_B" data-w="J_BxLug_B" class="w Image" style="position:absolute;left:584.00px;top:488.00px;width:364.00px;height:70.00px;z-index:1;background:rgba(138,90,24,1)"></div>
+<div id="j-J_BxInfo_B" data-w="J_BxInfo_B" class="w Image" style="position:absolute;left:584.00px;top:352.00px;width:752.00px;height:96.00px;z-index:1;background:rgba(138,90,24,1)"></div>
+<div id="j-J_Tm_B" data-w="J_Tm_B" class="w Image" style="position:absolute;left:750.00px;top:202.00px;width:420.00px;height:104.00px;z-index:1;background:rgba(255,207,74,1)"></div>
+<div id="j-J_Win" data-w="J_Win" class="w Image" style="position:absolute;left:553.00px;top:93.00px;width:814.00px;height:894.00px;z-index:1;background:rgba(42,26,14,1)"></div>
+<div id="j-J_BCerrar_F" data-w="J_BCerrar_F" class="w Image" style="position:absolute;left:585.00px;top:881.00px;width:750.00px;height:48.00px;z-index:2;background:rgba(74,48,24,1)"></div>
+<div id="j-J_BVol_F" data-w="J_BVol_F" class="w Image" style="position:absolute;left:585.00px;top:791.00px;width:750.00px;height:44.00px;z-index:2;background:rgba(74,48,24,1)"></div>
+<div id="j-J_BxTP" data-w="J_BxTP" class="w Image" style="position:absolute;left:931.00px;top:697.00px;width:404.00px;height:52.00px;z-index:2;background:rgba(26,16,8,1)"></div>
+<div id="j-J_BTP_F" data-w="J_BTP_F" class="w Image" style="position:absolute;left:584.00px;top:696.00px;width:330.00px;height:54.00px;z-index:2;background:rgba(47,122,74,1)"></div>
+<div id="j-J_BSus_F" data-w="J_BSus_F" class="w Image" style="position:absolute;left:584.00px;top:602.00px;width:330.00px;height:50.00px;z-index:2;background:rgba(186,117,23,1)"></div>
+<div id="j-J_BxReq" data-w="J_BxReq" class="w Image" style="position:absolute;left:973.00px;top:489.00px;width:362.00px;height:68.00px;z-index:2;background:rgba(26,16,8,1)"></div>
+<div id="j-J_BxLug" data-w="J_BxLug" class="w Image" style="position:absolute;left:585.00px;top:489.00px;width:362.00px;height:68.00px;z-index:2;background:rgba(26,16,8,1)"></div>
+<div id="j-J_BxInfo" data-w="J_BxInfo" class="w Image" style="position:absolute;left:585.00px;top:353.00px;width:750.00px;height:94.00px;z-index:2;background:rgba(26,16,8,1)"></div>
+<div id="j-J_Tm" data-w="J_Tm" class="w Image" style="position:absolute;left:752.00px;top:204.00px;width:416.00px;height:100.00px;z-index:2;background:rgba(26,16,8,1)"></div>
+<div id="j-J_TitC" data-w="J_TitC" class="w CanvasPanel" style="position:absolute;left:0.00px;top:0.00px;width:1920.00px;height:1080.00px;z-index:3">
+<div id="j-J_Titulo" data-w="J_Titulo" class="w TextBlock" style="position:absolute;left:817.00px;top:152.00px;width:286.00px;height:32.00px;z-index:0;transform:rotate(0deg) scale(2.727,2.727);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">SIN EVENTO</div>
+</div>
+<div id="j-J_Pie" data-w="J_Pie" class="w TextBlock" style="position:absolute;left:497.20px;top:940.00px;width:925.50px;height:30.00px;z-index:3;font-size:14.67px;font-weight:400;color:rgba(255,231,97,1);text-align:center;white-space:pre">-  DESARROLLADOR  ALTAIR  -</div>
+<div id="j-J_BCerrar_T" data-w="J_BCerrar_T" class="w TextBlock" style="position:absolute;left:639.00px;top:883.40px;width:641.90px;height:43.10px;z-index:3;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">CERRAR</div>
+<div id="j-J_Msg" data-w="J_Msg" class="w TextBlock" style="position:absolute;left:592.50px;top:845.00px;width:735.10px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(127,230,138,1);text-align:center;white-space:pre"></div>
+<div id="j-J_BVol_T" data-w="J_BVol_T" class="w TextBlock" style="position:absolute;left:596.40px;top:790.50px;width:727.30px;height:45.00px;z-index:3;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">VOLVER A MI LUGAR (10 MIN)</div>
+<div id="j-J_Nota" data-w="J_Nota" class="w TextBlock" style="position:absolute;left:584.00px;top:756.00px;width:787.40px;height:30.00px;z-index:3;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(243,176,160,1);text-align:left;white-space:pre">Bajate del dino antes de tu tanda. Sin combate en los ultimos 30 s.</div>
+<div id="j-J_TPEst" data-w="J_TPEst" class="w TextBlock" style="position:absolute;left:944.30px;top:696.60px;width:377.30px;height:52.80px;z-index:3;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:center;white-space:pre-wrap">El portal todavia no esta abierto</div>
+<div id="j-J_BTP_T" data-w="J_BTP_T" class="w TextBlock" style="position:absolute;left:610.10px;top:699.70px;width:277.80px;height:46.60px;z-index:3;font-size:17.33px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ANOTARME AL TELEPORT</div>
+<div id="j-J_LTP" data-w="J_LTP" class="w TextBlock" style="position:absolute;left:584.00px;top:666.00px;width:525.10px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">PORTAL AL EVENTO</div>
+<div id="j-J_SusD" data-w="J_SusD" class="w TextBlock" style="position:absolute;left:930.00px;top:600.80px;width:425.10px;height:52.40px;z-index:3;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap">Veras el haz de luz al empezar.</div>
+<div id="j-J_BSus_T" data-w="J_BSus_T" class="w TextBlock" style="position:absolute;left:610.10px;top:605.40px;width:277.80px;height:43.10px;z-index:3;font-size:17.33px;font-weight:700;color:rgba(255,249,237,1);text-align:center;white-space:pre">SUSCRIBIRME</div>
+<div id="j-J_LSus" data-w="J_LSus" class="w TextBlock" style="position:absolute;left:584.00px;top:572.00px;width:525.10px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">SUSCRIPCION</div>
+<div id="j-J_Req" data-w="J_Req" class="w TextBlock" style="position:absolute;left:986.00px;top:496.40px;width:308.00px;height:53.20px;z-index:3;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="j-J_LReq" data-w="J_LReq" class="w TextBlock" style="position:absolute;left:972.00px;top:458.00px;width:254.20px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">REQUISITOS</div>
+<div id="j-J_Lug" data-w="J_Lug" class="w TextBlock" style="position:absolute;left:598.00px;top:496.40px;width:308.00px;height:53.20px;z-index:3;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="j-J_LLug" data-w="J_LLug" class="w TextBlock" style="position:absolute;left:584.00px;top:458.00px;width:254.20px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">LUGAR</div>
+<div id="j-J_Info" data-w="J_Info" class="w TextBlock" style="position:absolute;left:598.00px;top:363.30px;width:663.60px;height:62.00px;z-index:3;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="j-J_LInfo" data-w="J_LInfo" class="w TextBlock" style="position:absolute;left:584.00px;top:322.00px;width:525.10px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.432,1.432);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">INFORMACION</div>
+<div id="j-J_TInf" data-w="J_TInf" class="w TextBlock" style="position:absolute;left:754.70px;top:278.00px;width:410.60px;height:26.00px;z-index:3;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(205,169,120,1);text-align:center;white-space:pre"></div>
+<div id="j-J_TVal" data-w="J_TVal" class="w TextBlock" style="position:absolute;left:893.00px;top:244.00px;width:133.90px;height:32.00px;z-index:3;transform:rotate(0deg) scale(3.136,3.136);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">--:--:--</div>
+<div id="j-J_TLab" data-w="J_TLab" class="w TextBlock" style="position:absolute;left:788.90px;top:208.00px;width:342.30px;height:28.00px;z-index:3;transform:rotate(0deg) scale(1.227,1.227);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:center;white-space:pre">EMPIEZA EN</div>
+<div id="j-J_Tit" data-w="J_Tit" class="w TextBlock" style="position:absolute;left:817.00px;top:156.50px;width:286.00px;height:19.10px;z-index:3;transform:rotate(0deg) scale(2.727,2.727);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre"></div>
+<div id="j-J_Cab" data-w="J_Cab" class="w TextBlock" style="position:absolute;left:606.20px;top:109.00px;width:707.50px;height:30.00px;z-index:3;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:center;white-space:pre">EVENTO DEL SERVIDOR</div>
+<div id="j-J_BCerrar" data-w="J_BCerrar" class="w Button" style="position:absolute;left:584.00px;top:880.00px;width:752.00px;height:50.00px;z-index:4;cursor:pointer;background:transparent"></div>
+<div id="j-J_BVol" data-w="J_BVol" class="w Button" style="position:absolute;left:584.00px;top:790.00px;width:752.00px;height:46.00px;z-index:4;cursor:pointer;background:transparent"></div>
+<div id="j-J_BTP" data-w="J_BTP" class="w Button" style="position:absolute;left:584.00px;top:696.00px;width:330.00px;height:54.00px;z-index:4;cursor:pointer;background:transparent"></div>
+<div id="j-J_BSus" data-w="J_BSus" class="w Button" style="position:absolute;left:584.00px;top:602.00px;width:330.00px;height:50.00px;z-index:4;cursor:pointer;background:transparent"></div>
+</div>
+</div>
+</div>
+  <div class="layer off" id="L-adm"><div id="a-A_Root1" data-w="A_Root1" class="w CanvasPanel" style="position:absolute">
+<div id="a-A_Dim" data-w="A_Dim" class="w Image" style="position:absolute;left:-4000.00px;top:-4000.00px;width:9920.00px;height:9080.00px;z-index:-2;background:rgba(0,0,0,0.6)"></div>
+<div id="a-A_Win" data-w="A_Win" class="w Image" style="position:absolute;left:140.00px;top:70.00px;width:1640.00px;height:940.00px;z-index:-1;background:rgba(42,26,14,1)"></div>
+<div id="a-A_IniM_F" data-w="A_IniM_F" class="w Image" style="position:absolute;left:710.00px;top:262.00px;width:50.00px;height:40.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Q24_F" data-w="A_Q24_F" class="w Image" style="position:absolute;left:1124.40px;top:214.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Q6h_F" data-w="A_Q6h_F" class="w Image" style="position:absolute;left:1020.80px;top:214.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Q2h_F" data-w="A_Q2h_F" class="w Image" style="position:absolute;left:917.20px;top:214.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Q1h_F" data-w="A_Q1h_F" class="w Image" style="position:absolute;left:813.60px;top:214.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Q30_F" data-w="A_Q30_F" class="w Image" style="position:absolute;left:710.00px;top:214.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_BNue_F" data-w="A_BNue_F" class="w Image" style="position:absolute;left:430.00px;top:834.00px;width:250.00px;height:44.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_BDup_F" data-w="A_BDup_F" class="w Image" style="position:absolute;left:170.00px;top:834.00px;width:250.00px;height:44.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_BHaz_F" data-w="A_BHaz_F" class="w Image" style="position:absolute;left:170.00px;top:778.00px;width:510.00px;height:44.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_StBx" data-w="A_StBx" class="w Image" style="position:absolute;left:170.00px;top:674.00px;width:510.00px;height:90.00px;z-index:0;background:rgba(26,16,8,1)"></div>
+<div id="a-A_BMar_F" data-w="A_BMar_F" class="w Image" style="position:absolute;left:170.00px;top:518.00px;width:510.00px;height:44.00px;z-index:0;background:rgba(186,117,23,1)"></div>
+<div id="a-A_BGTx_F" data-w="A_BGTx_F" class="w Image" style="position:absolute;left:170.00px;top:458.00px;width:510.00px;height:44.00px;z-index:0;background:rgba(186,117,23,1)"></div>
+<div id="a-A_EReq_F" data-w="A_EReq_F" class="w Image" style="position:absolute;left:170.00px;top:410.00px;width:510.00px;height:36.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_ELug_F" data-w="A_ELug_F" class="w Image" style="position:absolute;left:170.00px;top:344.00px;width:510.00px;height:36.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_EDes_F" data-w="A_EDes_F" class="w Image" style="position:absolute;left:170.00px;top:278.00px;width:510.00px;height:36.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_ETit_F" data-w="A_ETit_F" class="w Image" style="position:absolute;left:170.00px;top:212.00px;width:510.00px;height:36.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_EstBx" data-w="A_EstBx" class="w Image" style="position:absolute;left:945.00px;top:92.00px;width:795.00px;height:40.00px;z-index:0;background:rgba(58,44,8,1)"></div>
+<div id="a-A_Solo" data-w="A_Solo" class="w Image" style="position:absolute;left:760.00px;top:98.00px;width:165.00px;height:26.00px;z-index:0;background:rgba(138,42,31,1)"></div>
+<div id="a-A_Root3" data-w="A_Root3" class="w CanvasPanel" style="position:absolute;left:0.00px;top:0.00px;width:1920.00px;height:1080.00px;z-index:1">
+<div id="a-A_TPo_Bx" data-w="A_TPo_Bx" class="w Image" style="position:absolute;left:1250.00px;top:192.00px;width:510.00px;height:44.00px;z-index:-1;background:rgba(26,16,8,1)"></div>
+<div id="a-A_BVTp_F" data-w="A_BVTp_F" class="w Image" style="position:absolute;left:1509.00px;top:548.00px;width:251.00px;height:44.00px;z-index:0;background:rgba(39,111,149,1)"></div>
+<div id="a-A_BCerrar_F" data-w="A_BCerrar_F" class="w Image" style="position:absolute;left:1519.00px;top:914.00px;width:231.00px;height:52.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_BCan_F" data-w="A_BCan_F" class="w Image" style="position:absolute;left:1187.50px;top:914.00px;width:323.50px;height:52.00px;z-index:0;background:rgba(90,26,18,1)"></div>
+<div id="a-A_BTer_F" data-w="A_BTer_F" class="w Image" style="position:absolute;left:925.30px;top:914.00px;width:254.10px;height:52.00px;z-index:0;background:rgba(90,26,18,1)"></div>
+<div id="a-A_BYa_F" data-w="A_BYa_F" class="w Image" style="position:absolute;left:640.10px;top:914.00px;width:277.30px;height:52.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_BPub_F" data-w="A_BPub_F" class="w Image" style="position:absolute;left:170.00px;top:914.00px;width:462.10px;height:52.00px;z-index:0;background:rgba(186,117,23,1)"></div>
+<div id="a-A_LogBx" data-w="A_LogBx" class="w Image" style="position:absolute;left:1250.00px;top:674.00px;width:510.00px;height:204.00px;z-index:0;background:rgba(26,16,8,1)"></div>
+<div id="a-A_BCer_F" data-w="A_BCer_F" class="w Image" style="position:absolute;left:1250.00px;top:548.00px;width:251.00px;height:44.00px;z-index:0;background:rgba(90,26,18,1)"></div>
+<div id="a-A_BAbr_F" data-w="A_BAbr_F" class="w Image" style="position:absolute;left:1250.00px;top:488.00px;width:510.00px;height:50.00px;z-index:0;background:rgba(47,122,74,1)"></div>
+<div id="a-A_MxP_F" data-w="A_MxP_F" class="w Image" style="position:absolute;left:1710.00px;top:406.00px;width:50.00px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_MxBx" data-w="A_MxBx" class="w Image" style="position:absolute;left:1308.00px;top:406.00px;width:394.00px;height:38.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_MxM_F" data-w="A_MxM_F" class="w Image" style="position:absolute;left:1250.00px;top:406.00px;width:50.00px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Se120_F" data-w="A_Se120_F" class="w Image" style="position:absolute;left:1595.30px;top:338.00px;width:164.70px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Se60_F" data-w="A_Se60_F" class="w Image" style="position:absolute;left:1422.70px;top:338.00px;width:164.70px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Se30_F" data-w="A_Se30_F" class="w Image" style="position:absolute;left:1250.00px;top:338.00px;width:164.70px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Ta20_F" data-w="A_Ta20_F" class="w Image" style="position:absolute;left:1595.30px;top:270.00px;width:164.70px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Ta10_F" data-w="A_Ta10_F" class="w Image" style="position:absolute;left:1422.70px;top:270.00px;width:164.70px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_Ta5_F" data-w="A_Ta5_F" class="w Image" style="position:absolute;left:1250.00px;top:270.00px;width:164.70px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_TPo_F" data-w="A_TPo_F" class="w Image" style="position:absolute;left:1630.00px;top:199.00px;width:120.00px;height:30.00px;z-index:0;background:rgba(47,158,74,1)"></div>
+<div id="a-A_BVTp_T" data-w="A_BVTp_T" class="w TextBlock" style="position:absolute;left:1513.00px;top:548.50px;width:243.00px;height:43.00px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">VOLVER TP-USERS</div>
+<div id="a-A_Zz3" data-w="A_Zz3" class="w TextBlock" style="position:absolute;left:0.00px;top:0.00px;width:10.00px;height:10.00px;z-index:1;font-size:14.67px;font-weight:400;color:rgb(255,255,255);text-align:left;white-space:pre"></div>
+<div id="a-A_Msg" data-w="A_Msg" class="w TextBlock" style="position:absolute;left:160.00px;top:971.60px;width:1600.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(127,230,138,1);text-align:center;white-space:pre"></div>
+<div id="a-A_BCerrar_T" data-w="A_BCerrar_T" class="w TextBlock" style="position:absolute;left:1532.30px;top:916.20px;width:204.40px;height:47.70px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">CERRAR</div>
+<div id="a-A_BCan_T" data-w="A_BCan_T" class="w TextBlock" style="position:absolute;left:1204.60px;top:916.20px;width:289.20px;height:47.70px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(243,176,160,1);text-align:center;white-space:pre">CANCELAR EVENTO</div>
+<div id="a-A_BTer_T" data-w="A_BTer_T" class="w TextBlock" style="position:absolute;left:939.60px;top:916.20px;width:225.60px;height:47.70px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(243,176,160,1);text-align:center;white-space:pre">TERMINAR</div>
+<div id="a-A_BYa_T" data-w="A_BYa_T" class="w TextBlock" style="position:absolute;left:655.30px;top:916.20px;width:246.80px;height:47.70px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">INICIAR YA</div>
+<div id="a-A_BPub_T" data-w="A_BPub_T" class="w TextBlock" style="position:absolute;left:192.90px;top:916.20px;width:416.20px;height:47.70px;z-index:1;font-size:16.00px;font-weight:700;color:rgba(29,18,4,1);text-align:center;white-space:pre">PUBLICAR EVENTO</div>
+<div id="a-A_Log" data-w="A_Log" class="w TextBlock" style="position:absolute;left:1262.00px;top:667.60px;width:500.00px;height:216.70px;z-index:1;transform:rotate(0deg) scale(0.886,0.886);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap"></div>
+<div id="a-A_S6" data-w="A_S6" class="w TextBlock" style="position:absolute;left:1250.00px;top:634.00px;width:340.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(1.5,1.5);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">REGISTRO</div>
+<div id="a-A_PAyu" data-w="A_PAyu" class="w TextBlock" style="position:absolute;left:1217.20px;top:598.90px;width:545.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.886,0.886);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(205,169,120,1);text-align:center;white-space:pre">El portal funciona con el evento activo.</div>
+<div id="a-A_BCer_T" data-w="A_BCer_T" class="w TextBlock" style="position:absolute;left:1254.00px;top:548.50px;width:243.00px;height:43.00px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(243,176,160,1);text-align:center;white-space:pre">CERRAR PORTAL</div>
+<div id="a-A_BAbr_T" data-w="A_BAbr_T" class="w TextBlock" style="position:absolute;left:1259.60px;top:488.60px;width:490.70px;height:48.90px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ABRIR PORTAL (TELEPORTAR ANOTADOS)</div>
+<div id="a-A_Cfg" data-w="A_Cfg" class="w TextBlock" style="position:absolute;left:1255.70px;top:452.20px;width:498.50px;height:30.00px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(205,169,120,1);text-align:center;white-space:pre">Tanda 10 cada 60 s</div>
+<div id="a-A_MxP_T" data-w="A_MxP_T" class="w TextBlock" style="position:absolute;left:1713.00px;top:405.10px;width:44.00px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">+10</div>
+<div id="a-A_Mx" data-w="A_Mx" class="w TextBlock" style="position:absolute;left:1335.00px;top:408.60px;width:339.90px;height:32.80px;z-index:1;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(42,26,14,1);text-align:center;white-space:pre">40</div>
+<div id="a-A_MxM_T" data-w="A_MxM_T" class="w TextBlock" style="position:absolute;left:1253.00px;top:405.10px;width:44.00px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">-10</div>
+<div id="a-A_L11" data-w="A_L11" class="w TextBlock" style="position:absolute;left:1250.00px;top:379.60px;width:512.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Maximo de jugadores</div>
+<div id="a-A_Se120_T" data-w="A_Se120_T" class="w TextBlock" style="position:absolute;left:1601.10px;top:338.40px;width:153.10px;height:37.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">2 min</div>
+<div id="a-A_Se60_T" data-w="A_Se60_T" class="w TextBlock" style="position:absolute;left:1428.40px;top:338.40px;width:153.10px;height:37.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">60 s</div>
+<div id="a-A_Se30_T" data-w="A_Se30_T" class="w TextBlock" style="position:absolute;left:1255.80px;top:338.40px;width:153.10px;height:37.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">30 s</div>
+<div id="a-A_L10" data-w="A_L10" class="w TextBlock" style="position:absolute;left:1250.00px;top:311.60px;width:512.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Tiempo entre tandas</div>
+<div id="a-A_Ta20_T" data-w="A_Ta20_T" class="w TextBlock" style="position:absolute;left:1601.10px;top:270.40px;width:153.10px;height:37.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">20</div>
+<div id="a-A_Ta10_T" data-w="A_Ta10_T" class="w TextBlock" style="position:absolute;left:1428.40px;top:270.40px;width:153.10px;height:37.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">10</div>
+<div id="a-A_Ta5_T" data-w="A_Ta5_T" class="w TextBlock" style="position:absolute;left:1255.80px;top:270.40px;width:153.10px;height:37.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">5</div>
+<div id="a-A_L9" data-w="A_L9" class="w TextBlock" style="position:absolute;left:1250.00px;top:243.60px;width:512.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Jugadores por tanda</div>
+<div id="a-A_TPo_T" data-w="A_TPo_T" class="w TextBlock" style="position:absolute;left:1621.50px;top:195.70px;width:136.90px;height:36.70px;z-index:1;transform:rotate(0deg) scale(0.818,0.818);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ACTIVADO</div>
+<div id="a-A_TPo_L" data-w="A_TPo_L" class="w TextBlock" style="position:absolute;left:1262.00px;top:193.80px;width:330.00px;height:40.30px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(232,255,232,1);text-align:left;white-space:pre">Habilitar portal al evento</div>
+<div id="a-A_S5" data-w="A_S5" class="w TextBlock" style="position:absolute;left:1250.00px;top:148.00px;width:340.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(1.5,1.5);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">PORTAL</div>
+<div id="a-A_BVTp" data-w="A_BVTp" class="w Button" style="position:absolute;left:1509.00px;top:548.00px;width:251.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BCerrar" data-w="A_BCerrar" class="w Button" style="position:absolute;left:1519.00px;top:914.00px;width:231.00px;height:52.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BCan" data-w="A_BCan" class="w Button" style="position:absolute;left:1187.50px;top:914.00px;width:323.50px;height:52.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BTer" data-w="A_BTer" class="w Button" style="position:absolute;left:925.30px;top:914.00px;width:254.10px;height:52.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BYa" data-w="A_BYa" class="w Button" style="position:absolute;left:640.10px;top:914.00px;width:277.30px;height:52.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BPub" data-w="A_BPub" class="w Button" style="position:absolute;left:170.00px;top:914.00px;width:462.10px;height:52.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BCer" data-w="A_BCer" class="w Button" style="position:absolute;left:1250.00px;top:548.00px;width:251.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BAbr" data-w="A_BAbr" class="w Button" style="position:absolute;left:1250.00px;top:488.00px;width:510.00px;height:50.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_MxP" data-w="A_MxP" class="w Button" style="position:absolute;left:1710.00px;top:406.00px;width:50.00px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_MxM" data-w="A_MxM" class="w Button" style="position:absolute;left:1250.00px;top:406.00px;width:50.00px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Se120" data-w="A_Se120" class="w Button" style="position:absolute;left:1595.30px;top:338.00px;width:164.70px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Se60" data-w="A_Se60" class="w Button" style="position:absolute;left:1422.70px;top:338.00px;width:164.70px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Se30" data-w="A_Se30" class="w Button" style="position:absolute;left:1250.00px;top:338.00px;width:164.70px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Ta20" data-w="A_Ta20" class="w Button" style="position:absolute;left:1595.30px;top:270.00px;width:164.70px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Ta10" data-w="A_Ta10" class="w Button" style="position:absolute;left:1422.70px;top:270.00px;width:164.70px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Ta5" data-w="A_Ta5" class="w Button" style="position:absolute;left:1250.00px;top:270.00px;width:164.70px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_TPo" data-w="A_TPo" class="w Button" style="position:absolute;left:1630.00px;top:199.00px;width:120.00px;height:30.00px;z-index:2;cursor:pointer;background:transparent"></div>
+</div>
+<div id="a-A_Root2" data-w="A_Root2" class="w CanvasPanel" style="position:absolute;left:0.00px;top:0.00px;width:1920.00px;height:1080.00px;z-index:1">
+<div id="a-A_TVo_Bx" data-w="A_TVo_Bx" class="w Image" style="position:absolute;left:710.00px;top:642.00px;width:510.00px;height:40.00px;z-index:-1;background:rgba(26,16,8,1)"></div>
+<div id="a-A_THz_Bx" data-w="A_THz_Bx" class="w Image" style="position:absolute;left:710.00px;top:596.00px;width:510.00px;height:40.00px;z-index:-1;background:rgba(26,16,8,1)"></div>
+<div id="a-A_TAv_Bx" data-w="A_TAv_Bx" class="w Image" style="position:absolute;left:710.00px;top:550.00px;width:510.00px;height:40.00px;z-index:-1;background:rgba(26,16,8,1)"></div>
+<div id="a-A_AnP_F" data-w="A_AnP_F" class="w Image" style="position:absolute;left:1170.00px;top:714.00px;width:50.00px;height:36.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_AnM_F" data-w="A_AnM_F" class="w Image" style="position:absolute;left:710.00px;top:714.00px;width:50.00px;height:36.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_TVo_F" data-w="A_TVo_F" class="w Image" style="position:absolute;left:1090.00px;top:647.00px;width:120.00px;height:30.00px;z-index:0;background:rgba(47,158,74,1)"></div>
+<div id="a-A_THz_F" data-w="A_THz_F" class="w Image" style="position:absolute;left:1090.00px;top:601.00px;width:120.00px;height:30.00px;z-index:0;background:rgba(47,158,74,1)"></div>
+<div id="a-A_TAv_F" data-w="A_TAv_F" class="w Image" style="position:absolute;left:1090.00px;top:555.00px;width:120.00px;height:30.00px;z-index:0;background:rgba(47,158,74,1)"></div>
+<div id="a-A_ZoP_F" data-w="A_ZoP_F" class="w Image" style="position:absolute;left:1170.00px;top:460.00px;width:50.00px;height:36.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_ZoM_F" data-w="A_ZoM_F" class="w Image" style="position:absolute;left:710.00px;top:460.00px;width:50.00px;height:36.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_DurP_F" data-w="A_DurP_F" class="w Image" style="position:absolute;left:1170.00px;top:386.00px;width:50.00px;height:40.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_DurBx" data-w="A_DurBx" class="w Image" style="position:absolute;left:768.00px;top:386.00px;width:394.00px;height:40.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_DurM_F" data-w="A_DurM_F" class="w Image" style="position:absolute;left:710.00px;top:386.00px;width:50.00px;height:40.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_D6h_F" data-w="A_D6h_F" class="w Image" style="position:absolute;left:1124.40px;top:338.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_D3h_F" data-w="A_D3h_F" class="w Image" style="position:absolute;left:1020.80px;top:338.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_D2h_F" data-w="A_D2h_F" class="w Image" style="position:absolute;left:917.20px;top:338.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_D1h_F" data-w="A_D1h_F" class="w Image" style="position:absolute;left:813.60px;top:338.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_D30_F" data-w="A_D30_F" class="w Image" style="position:absolute;left:710.00px;top:338.00px;width:95.60px;height:38.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_IniP_F" data-w="A_IniP_F" class="w Image" style="position:absolute;left:1170.00px;top:262.00px;width:50.00px;height:40.00px;z-index:0;background:rgba(74,48,24,1)"></div>
+<div id="a-A_IniBx" data-w="A_IniBx" class="w Image" style="position:absolute;left:768.00px;top:262.00px;width:394.00px;height:40.00px;z-index:0;background:rgba(149,118,80,1)"></div>
+<div id="a-A_AnP_T" data-w="A_AnP_T" class="w TextBlock" style="position:absolute;left:1173.00px;top:713.20px;width:44.00px;height:37.70px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">+10</div>
+<div id="a-A_An" data-w="A_An" class="w TextBlock" style="position:absolute;left:784.40px;top:715.50px;width:361.10px;height:33.00px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(242,226,192,1);text-align:center;white-space:pre">30 s</div>
+<div id="a-A_AnM_T" data-w="A_AnM_T" class="w TextBlock" style="position:absolute;left:713.00px;top:713.20px;width:44.00px;height:37.70px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">-10</div>
+<div id="a-A_L8" data-w="A_L8" class="w TextBlock" style="position:absolute;left:710.00px;top:687.60px;width:534.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Anti-combate (sin TP si recibio dano)</div>
+<div id="a-A_TVo_T" data-w="A_TVo_T" class="w TextBlock" style="position:absolute;left:1081.50px;top:643.70px;width:136.90px;height:36.70px;z-index:1;transform:rotate(0deg) scale(0.818,0.818);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ACTIVADO</div>
+<div id="a-A_TVo_L" data-w="A_TVo_L" class="w TextBlock" style="position:absolute;left:722.00px;top:642.40px;width:351.90px;height:39.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre">Boton Volver (10 min)</div>
+<div id="a-A_THz_T" data-w="A_THz_T" class="w TextBlock" style="position:absolute;left:1081.50px;top:597.70px;width:136.90px;height:36.70px;z-index:1;transform:rotate(0deg) scale(0.818,0.818);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ACTIVADO</div>
+<div id="a-A_THz_L" data-w="A_THz_L" class="w TextBlock" style="position:absolute;left:722.00px;top:596.40px;width:351.90px;height:39.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre">Haz de luz al empezar</div>
+<div id="a-A_TAv_T" data-w="A_TAv_T" class="w TextBlock" style="position:absolute;left:1081.50px;top:551.70px;width:136.90px;height:36.70px;z-index:1;transform:rotate(0deg) scale(0.818,0.818);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgb(255,255,255);text-align:center;white-space:pre">ACTIVADO</div>
+<div id="a-A_TAv_L" data-w="A_TAv_L" class="w TextBlock" style="position:absolute;left:722.00px;top:550.40px;width:351.90px;height:39.10px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre">Avisos a todos los jugadores</div>
+<div id="a-A_S3" data-w="A_S3" class="w TextBlock" style="position:absolute;left:710.00px;top:508.00px;width:340.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(1.5,1.5);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">OPCIONES</div>
+<div id="a-A_ZoP_T" data-w="A_ZoP_T" class="w TextBlock" style="position:absolute;left:1173.00px;top:459.20px;width:44.00px;height:37.70px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">+1</div>
+<div id="a-A_Zo" data-w="A_Zo" class="w TextBlock" style="position:absolute;left:784.40px;top:461.50px;width:361.10px;height:33.00px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(242,226,192,1);text-align:center;white-space:pre">UTC -3</div>
+<div id="a-A_ZoM_T" data-w="A_ZoM_T" class="w TextBlock" style="position:absolute;left:713.00px;top:459.20px;width:44.00px;height:37.70px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">-1</div>
+<div id="a-A_L7" data-w="A_L7" class="w TextBlock" style="position:absolute;left:710.00px;top:433.60px;width:534.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Zona horaria (Argentina = -3)</div>
+<div id="a-A_DurP_T" data-w="A_DurP_T" class="w TextBlock" style="position:absolute;left:1173.00px;top:385.10px;width:44.00px;height:41.90px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">+15</div>
+<div id="a-A_Dur" data-w="A_Dur" class="w TextBlock" style="position:absolute;left:795.00px;top:388.70px;width:339.90px;height:34.50px;z-index:1;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(42,26,14,1);text-align:center;white-space:pre">60 min</div>
+<div id="a-A_DurM_T" data-w="A_DurM_T" class="w TextBlock" style="position:absolute;left:713.00px;top:385.10px;width:44.00px;height:41.90px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">-15</div>
+<div id="a-A_D6h_T" data-w="A_D6h_T" class="w TextBlock" style="position:absolute;left:1126.30px;top:337.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">6 h</div>
+<div id="a-A_D3h_T" data-w="A_D3h_T" class="w TextBlock" style="position:absolute;left:1022.70px;top:337.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">3 h</div>
+<div id="a-A_D2h_T" data-w="A_D2h_T" class="w TextBlock" style="position:absolute;left:919.10px;top:337.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">2 h</div>
+<div id="a-A_D1h_T" data-w="A_D1h_T" class="w TextBlock" style="position:absolute;left:815.50px;top:337.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">1 h</div>
+<div id="a-A_D30_T" data-w="A_D30_T" class="w TextBlock" style="position:absolute;left:711.90px;top:337.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">30 min</div>
+<div id="a-A_L6" data-w="A_L6" class="w TextBlock" style="position:absolute;left:710.00px;top:309.60px;width:534.00px;height:30.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Duracion</div>
+<div id="a-A_IniP_T" data-w="A_IniP_T" class="w TextBlock" style="position:absolute;left:1173.00px;top:261.10px;width:44.00px;height:41.90px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">+15</div>
+<div id="a-A_Ini" data-w="A_Ini" class="w TextBlock" style="position:absolute;left:795.00px;top:264.70px;width:339.90px;height:34.50px;z-index:1;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(42,26,14,1);text-align:center;white-space:pre">--</div>
+<div id="a-A_Zz2" data-w="A_Zz2" class="w TextBlock" style="position:absolute;left:0.00px;top:0.00px;width:10.00px;height:10.00px;z-index:1;font-size:14.67px;font-weight:400;color:rgb(255,255,255);text-align:left;white-space:pre"></div>
+<div id="a-A_AnP" data-w="A_AnP" class="w Button" style="position:absolute;left:1170.00px;top:714.00px;width:50.00px;height:36.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_AnM" data-w="A_AnM" class="w Button" style="position:absolute;left:710.00px;top:714.00px;width:50.00px;height:36.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_TVo" data-w="A_TVo" class="w Button" style="position:absolute;left:1090.00px;top:647.00px;width:120.00px;height:30.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_THz" data-w="A_THz" class="w Button" style="position:absolute;left:1090.00px;top:601.00px;width:120.00px;height:30.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_TAv" data-w="A_TAv" class="w Button" style="position:absolute;left:1090.00px;top:555.00px;width:120.00px;height:30.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_ZoP" data-w="A_ZoP" class="w Button" style="position:absolute;left:1170.00px;top:460.00px;width:50.00px;height:36.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_ZoM" data-w="A_ZoM" class="w Button" style="position:absolute;left:710.00px;top:460.00px;width:50.00px;height:36.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_DurP" data-w="A_DurP" class="w Button" style="position:absolute;left:1170.00px;top:386.00px;width:50.00px;height:40.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_DurM" data-w="A_DurM" class="w Button" style="position:absolute;left:710.00px;top:386.00px;width:50.00px;height:40.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_D6h" data-w="A_D6h" class="w Button" style="position:absolute;left:1124.40px;top:338.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_D3h" data-w="A_D3h" class="w Button" style="position:absolute;left:1020.80px;top:338.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_D2h" data-w="A_D2h" class="w Button" style="position:absolute;left:917.20px;top:338.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_D1h" data-w="A_D1h" class="w Button" style="position:absolute;left:813.60px;top:338.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_D30" data-w="A_D30" class="w Button" style="position:absolute;left:710.00px;top:338.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_IniP" data-w="A_IniP" class="w Button" style="position:absolute;left:1170.00px;top:262.00px;width:50.00px;height:40.00px;z-index:2;cursor:pointer;background:transparent"></div>
+</div>
+<div id="a-A_IniM_T" data-w="A_IniM_T" class="w TextBlock" style="position:absolute;left:713.00px;top:261.10px;width:44.00px;height:41.90px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">-15</div>
+<div id="a-A_Q24_T" data-w="A_Q24_T" class="w TextBlock" style="position:absolute;left:1126.30px;top:213.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">24 h</div>
+<div id="a-A_Q6h_T" data-w="A_Q6h_T" class="w TextBlock" style="position:absolute;left:1022.70px;top:213.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">6 h</div>
+<div id="a-A_Q2h_T" data-w="A_Q2h_T" class="w TextBlock" style="position:absolute;left:919.10px;top:213.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">2 h</div>
+<div id="a-A_Q1h_T" data-w="A_Q1h_T" class="w TextBlock" style="position:absolute;left:815.50px;top:213.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">1 h</div>
+<div id="a-A_Q30_T" data-w="A_Q30_T" class="w TextBlock" style="position:absolute;left:711.90px;top:213.10px;width:91.70px;height:39.80px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">30 min</div>
+<div id="a-A_L5" data-w="A_L5" class="w TextBlock" style="position:absolute;left:710.00px;top:185.60px;width:534.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Empieza en</div>
+<div id="a-A_S2" data-w="A_S2" class="w TextBlock" style="position:absolute;left:710.00px;top:148.00px;width:340.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(1.5,1.5);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">HORARIO</div>
+<div id="a-A_BNue_T" data-w="A_BNue_T" class="w TextBlock" style="position:absolute;left:428.30px;top:833.00px;width:253.40px;height:46.10px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">NUEVO BORRADOR</div>
+<div id="a-A_BDup_T" data-w="A_BDup_T" class="w TextBlock" style="position:absolute;left:168.30px;top:833.00px;width:253.40px;height:46.10px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">DUPLICAR EVENTO</div>
+<div id="a-A_BHaz_T" data-w="A_BHaz_T" class="w TextBlock" style="position:absolute;left:179.60px;top:778.50px;width:490.70px;height:43.00px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:center;white-space:pre">MOSTRAR HAZ AHORA A SUSCRIPTOS</div>
+<div id="a-A_Stats" data-w="A_Stats" class="w TextBlock" style="position:absolute;left:184.00px;top:683.30px;width:441.80px;height:71.50px;z-index:1;transform:rotate(0deg) scale(1.091,1.091);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(242,226,192,1);text-align:left;white-space:pre-wrap">Suscriptos: 0</div>
+<div id="a-A_S4" data-w="A_S4" class="w TextBlock" style="position:absolute;left:170.00px;top:634.00px;width:340.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(1.5,1.5);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">ESTADO</div>
+<div id="a-A_Ayu" data-w="A_Ayu" class="w TextBlock" style="position:absolute;left:158.00px;top:599.60px;width:534.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(205,169,120,1);text-align:center;white-space:pre">Ahi aparece el haz de luz y llega el portal.</div>
+<div id="a-A_Lug" data-w="A_Lug" class="w TextBlock" style="position:absolute;left:175.70px;top:566.20px;width:498.50px;height:0.00px;z-index:1;transform:rotate(0deg) scale(1.023,1.023);transform-origin:50% 50%;font-size:14.67px;font-weight:400;color:rgba(205,169,120,1);text-align:center;white-space:pre">Lugar: sin marcar</div>
+<div id="a-A_BMar_T" data-w="A_BMar_T" class="w TextBlock" style="position:absolute;left:179.60px;top:518.50px;width:490.70px;height:43.00px;z-index:1;font-size:16.00px;font-weight:700;color:rgba(29,18,4,1);text-align:center;white-space:pre">MARCAR ESTE LUGAR</div>
+<div id="a-A_BGTx_T" data-w="A_BGTx_T" class="w TextBlock" style="position:absolute;left:194.90px;top:459.80px;width:460.10px;height:40.30px;z-index:1;font-size:16.00px;font-weight:700;color:rgba(29,18,4,1);text-align:center;white-space:pre">GUARDAR TEXTOS</div>
+<div id="a-A_EReq" data-w="A_EReq" class="w EditableTextBox" style="position:absolute;left:172.00px;top:412.00px;width:506.00px;height:32.00px;z-index:1"><input placeholder="Ej: Nivel 80+ / sin armas Tek" style="font-size:22.7px"></div>
+<div id="a-A_L4" data-w="A_L4" class="w TextBlock" style="position:absolute;left:170.00px;top:383.60px;width:534.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Requisitos</div>
+<div id="a-A_ELug" data-w="A_ELug" class="w EditableTextBox" style="position:absolute;left:172.00px;top:346.00px;width:506.00px;height:32.00px;z-index:1"><input placeholder="Ej: Base del volcan, lado norte" style="font-size:22.7px"></div>
+<div id="a-A_L3" data-w="A_L3" class="w TextBlock" style="position:absolute;left:170.00px;top:317.60px;width:534.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Lugar</div>
+<div id="a-A_EDes" data-w="A_EDes" class="w EditableTextBox" style="position:absolute;left:172.00px;top:280.00px;width:506.00px;height:32.00px;z-index:1"><input placeholder="Descripcion del evento" style="font-size:22.7px"></div>
+<div id="a-A_L2" data-w="A_L2" class="w TextBlock" style="position:absolute;left:170.00px;top:251.60px;width:534.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Descripcion</div>
+<div id="a-A_ETit" data-w="A_ETit" class="w EditableTextBox" style="position:absolute;left:172.00px;top:214.00px;width:506.00px;height:32.00px;z-index:1"><input placeholder="Ej: Caceria del Rex Alfa" style="font-size:22.7px"></div>
+<div id="a-A_L1" data-w="A_L1" class="w TextBlock" style="position:absolute;left:170.00px;top:185.60px;width:534.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(0.955,0.955);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">Nombre</div>
+<div id="a-A_S1" data-w="A_S1" class="w TextBlock" style="position:absolute;left:170.00px;top:148.00px;width:340.00px;height:0.00px;z-index:1;transform:rotate(0deg) scale(1.5,1.5);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(255,207,74,1);text-align:left;white-space:pre">EVENTO</div>
+<div id="a-A_Est" data-w="A_Est" class="w TextBlock" style="position:absolute;left:962.90px;top:94.70px;width:759.30px;height:34.50px;z-index:1;transform:rotate(0deg) scale(1.159,1.159);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(255,226,140,1);text-align:center;white-space:pre">BORRADOR</div>
+<div id="a-A_SoloT" data-w="A_SoloT" class="w TextBlock" style="position:absolute;left:751.60px;top:96.30px;width:181.70px;height:29.30px;z-index:1;transform:rotate(0deg) scale(0.886,0.886);transform-origin:50% 50%;font-size:14.67px;font-weight:700;color:rgba(255,255,221,1);text-align:center;white-space:pre">SOLO ADMIN</div>
+<div id="a-A_Tit" data-w="A_Tit" class="w TextBlock" style="position:absolute;left:170.00px;top:101.40px;width:320.80px;height:0.00px;z-index:1;transform:rotate(0deg) scale(2.182,2.182);transform-origin:0% 50%;font-size:14.67px;font-weight:700;color:rgba(250,199,117,1);text-align:left;white-space:pre">CONFIGURAR EVENTO</div>
+<div id="a-A_Zz" data-w="A_Zz" class="w TextBlock" style="position:absolute;left:0.00px;top:-4.20px;width:18.30px;height:18.30px;z-index:1;transform:rotate(0deg) scale(0.545,0.545);transform-origin:0% 50%;font-size:14.67px;font-weight:400;color:rgba(0,0,0,1);text-align:left;white-space:pre"></div>
+<div id="a-A_IniM" data-w="A_IniM" class="w Button" style="position:absolute;left:710.00px;top:262.00px;width:50.00px;height:40.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Q24" data-w="A_Q24" class="w Button" style="position:absolute;left:1124.40px;top:214.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Q6h" data-w="A_Q6h" class="w Button" style="position:absolute;left:1020.80px;top:214.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Q2h" data-w="A_Q2h" class="w Button" style="position:absolute;left:917.20px;top:214.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Q1h" data-w="A_Q1h" class="w Button" style="position:absolute;left:813.60px;top:214.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_Q30" data-w="A_Q30" class="w Button" style="position:absolute;left:710.00px;top:214.00px;width:95.60px;height:38.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BNue" data-w="A_BNue" class="w Button" style="position:absolute;left:430.00px;top:834.00px;width:250.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BDup" data-w="A_BDup" class="w Button" style="position:absolute;left:170.00px;top:834.00px;width:250.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BHaz" data-w="A_BHaz" class="w Button" style="position:absolute;left:170.00px;top:778.00px;width:510.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BMar" data-w="A_BMar" class="w Button" style="position:absolute;left:170.00px;top:518.00px;width:510.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+<div id="a-A_BGTx" data-w="A_BGTx" class="w Button" style="position:absolute;left:170.00px;top:458.00px;width:510.00px;height:44.00px;z-index:2;cursor:pointer;background:transparent"></div>
+</div>
+</div>
+  <div id="sotf"><div id="sotfT" style="opacity:0"></div></div>
+  <div id="ctl" aria-label="Controles del demo">
+    <b>DEMO, NO ES PARTE DEL MOD:</b>
+    <button id="cF1">Jugador: abrir ventana (F1)</button>
+    <button id="cTab">Admin: usar el Tablón (E)</button>
+    <div class="row"><button id="cX1" class="on">Tiempo x1</button><button id="cX60">x60</button></div>
+    <small>Evento y registro de ejemplo</small>
+  </div>
+</div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+/* ---------- servidor simulado (reglas de EA_Gestor) ---------- */
+let simT=0,last=performance.now(),speed=1;
+const now=()=>simT;
+const S={est:1,t0:0,seg:30*60,tit:'Caceria del Rex Alfa',des:'Cazamos juntos al Rex Alfa en la base del volcan. Traigan dinos de combate.',
+  lug:'Base del volcan, lado norte',req:'Nivel 80+ / sin armas Tek',
+  sub:false,tp:false,abierto:false,lugarOK:true,op1:15,op2:10*1000+60,op3:40*1000+30,bn1:30,bn2:60,bn3:-3,
+  cn1:12,cn2:0,log:[],msgJ:'',msgJT:-99,msgA:'',msgAT:-99,confC:0,confT:-99,retC:0,retT:-99,tandaT:0,retUntil:-1,
+  avisos:{}, nextTanda:0};
+function ts(){const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+' '+d.getHours()+'h '}
+function reg(s){S.log.unshift(ts()+s);S.log=S.log.slice(0,9)}
+reg('Publico el evento: '+S.tit);reg('Jugador_Rex se suscribio');reg('Marco el lugar del evento');
+function rest(){return Math.max(0,S.seg-Math.floor(now()-S.t0))}
+function cd(s){const p=n=>(n<10?'0':'')+n;return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)}
+function mins(m){return m<60?m+' min':(m%60==0?(m/60|0)+' h':(m/60|0)+' h '+(m%60)+' min')}
+function fl(){return (S.sub?1:0)|(S.tp?2:0)|(S.abierto?4:0)|(S.lugarOK?8:0)|16|((S.op1&4)?32:0)|((S.op1&1)?64:0)}
+/* aviso nativo ARK (ClientServerSOTFNotificationCustom) */
+let sq=[],sBusy=false;
+function sotf(text,rgb){sq.push([text,rgb]);if(!sBusy)nextS()}
+function nextS(){const it=sq.shift();const el=$('sotfT');if(!it){sBusy=false;el.style.opacity=0;return}
+  sBusy=true;el.textContent=it[0];el.style.color=it[1];el.style.opacity=1;
+  setTimeout(()=>{el.style.opacity=0;setTimeout(nextS,450)},3600)}
+function aviso(t){if(S.op1&2)sotf('EVENTO: '+t,'rgb(255,225,124)')}
+function msgJ(s){S.msgJ=s;S.msgJT=now();sotf(s,'rgb(255,231,107)')}
+function msgA(s){S.msgA=s;S.msgAT=now()}
+/* reloj del gestor */
+function tick(){
+  if(S.est==1){const r=rest();for(const m of[30,15,5,1]){if(r<=m*60&&r>m*60-2&&!S.avisos[m]){S.avisos[m]=1;aviso(S.tit+' empieza en '+m+(m==1?' minuto':' minutos'))}}
+    if(r<=0){S.est=2;S.t0=now();S.seg=S.bn2*60;reg('El evento empezo');aviso('EMPEZO EL EVENTO: '+S.tit)}}
+  else if(S.est==2&&rest()<=0){S.est=3;S.abierto=false;reg('El evento termino');aviso('TERMINO EL EVENTO: '+S.tit)}
+  // portal por tandas
+  if(S.abierto&&S.tp&&!S.tandaT&&now()>=S.nextTanda){S.tandaT=now();S.nextTanda=now()+(S.op2%1000);
+    sotf('Teletransporte al evento en 10 segundos: quedate quieto, a pie y fuera de combate','rgb(170,231,255)')}
+  if(S.tandaT&&now()-S.tandaT>=10){S.tandaT=0;S.tp=false;S.cn2++;S.retUntil=now()+600;
+    reg('Tanda: 1 jugadores teletransportados');sotf('Teletransportado al evento','rgb(149,255,170)')}
+}
+/* ---------- pintado: copia de EA_PintJ / EA_PintA / EA_PillChk ---------- */
+const T=(id,s)=>{const e=$(id);if(e&&e.textContent!==s)e.textContent=s};
+const C=(id,c)=>{const e=$(id);if(e)e.style.background=c};
+const ON='rgb(47,159,74)',OFF='rgb(149,40,24)';
+function pint(){
+  const F=fl(),E=S.est,t=now();
+  // cartel (WBP_EA_Pill)
+  $('L-pill').classList.toggle('off',!(E==1||E==2));
+  T('p-J_BCerrar_T','EVENTO - '+(E==1?'EMPIEZA EN ':'TERMINA EN ')+cd(rest()));
+  // ventana del jugador
+  T('j-J_Msg',(t-S.msgJT)<6?S.msgJ:'');
+  T('j-J_TPEst',(F&64)?((S.tandaT>0&&(10-Math.floor(t-S.tandaT))>0)?('Tu tanda sale en '+(10-Math.floor(t-S.tandaT))+' s - quieto y a pie')
+     :((F&4)?((F&2)?'Portal abierto: espera tu tanda':'Portal abierto: anotate para ir'):((F&2)?'Anotado. Portal aun cerrado':'Portal aun cerrado'))):'Portal deshabilitado');
+  T('j-J_BTP_T',(F&2)?'SALIR DEL TELEPORT':'ANOTARME AL PORTAL');
+  T('j-J_BSus_T',(F&1)?'DESUSCRIBIRME':'SUSCRIBIRME');
+  T('j-J_TInf',E==1?'Suscribite para ver el haz de luz':E==2?'El evento esta en curso':E==3?'Gracias por participar':'');
+  T('j-J_TVal',(E==1||E==2)?cd(rest()):'--:--:--');
+  T('j-J_TLab',E==1?'EMPIEZA EN':E==2?'TERMINA EN':E==3?'EVENTO TERMINADO':'SIN EVENTO');
+  T('j-J_Req',(S.req==''||E==0)?'-':S.req);
+  T('j-J_Lug',(S.lug==''||E==0)?'-':S.lug);
+  T('j-J_Info',(S.des==''||E==0)?(E==0?'No hay ningun evento programado por ahora.':'-'):S.des);
+  T('j-J_Titulo',E==0?'SIN EVENTO':S.tit);
+  // panel de admin
+  T('a-A_BCan_T',(S.confC==2&&t-S.confT<3)?'CONFIRMAR?':'CANCELAR EVENTO');
+  T('a-A_BTer_T',(S.confC==3&&t-S.confT<3)?'CONFIRMAR?':'TERMINAR');
+  T('a-A_Msg',(t-S.msgAT)<6?S.msgA:'');
+  T('a-A_Log',S.log.join('\n'));
+  [['TVo',8],['THz',4],['TAv',2],['TPo',1]].forEach(([n,b])=>{C('a-A_'+n+'_F',(S.op1&b)?ON:OFF);T('a-A_'+n+'_T',(S.op1&b)?'ACTIVADO':'APAGADO')});
+  T('a-A_Stats','Suscriptos: '+(S.cn1+(S.sub?1:0))+'    Teletransportados: '+S.cn2+'    Portal: '+((F&4)?'ABIERTO':'cerrado'));
+  T('a-A_Lug',(F&8)?('Lugar: '+S.lug):'Lugar: sin marcar');
+  T('a-A_Cfg','Tanda de '+(S.op2/1000|0)+' cada '+(S.op2%1000)+' s');
+  T('a-A_Mx',String(S.op3/1000|0));T('a-A_An',(S.op3%1000)+' s');
+  T('a-A_Zo','UTC '+(S.bn3>=0?'+':'')+S.bn3);T('a-A_Dur',mins(S.bn2));
+  T('a-A_Ini',S.bn1>0?'en '+mins(S.bn1):'ya (hora pasada)');
+  T('a-A_Est',E==0?'SIN EVENTO PUBLICADO':E==1?'PROGRAMADO - empieza en '+cd(rest()):E==2?'EN CURSO - termina en '+cd(rest()):'TERMINADO');
+}
+/* ---------- botones (EA_PJ / EA_PA1-3 y respuestas del gestor) ---------- */
+const on=(id,fn)=>{const e=$(id);if(e)e.addEventListener('click',fn)};
+function openJ(v){$('L-jug').classList.toggle('off',!v);if(v)$('L-adm').classList.add('off')}
+function openA(v){$('L-adm').classList.toggle('off',!v);if(v){$('L-jug').classList.add('off');fill()}}
+function inp(n){return $('a-A_'+n).querySelector('input')}
+function fill(){inp('ETit').value=S.tit;inp('EDes').value=S.des;inp('ELug').value=S.lug;inp('EReq').value=S.req}
+on('j-J_BCerrar',()=>openJ(false));
+on('j-J_BSus',()=>{S.sub=!S.sub;reg('Jugador'+(S.sub?' se suscribio':' se desuscribio'))});
+on('j-J_BTP',()=>{S.tp=!S.tp;if(!S.tp)S.tandaT=0});
+on('j-J_BVol',()=>{if(S.retUntil>now()){S.retUntil=-1;reg('Jugador uso el regreso');msgJ('Volviste a tu lugar')}
+  else if(S.retUntil>0){msgJ('El regreso ya no esta disponible (10 min, vivo y a pie)')} else msgJ('No tenes regreso disponible')});
+on('a-A_BCerrar',()=>openA(false));
+on('a-A_BGTx',()=>{S.tit=inp('ETit').value;S.des=inp('EDes').value;S.lug=inp('ELug').value;S.req=inp('EReq').value;msgA('Textos guardados')});
+on('a-A_BMar',()=>{S.lugarOK=true;reg('Marco el lugar del evento');msgA('Lugar marcado en tu posicion')});
+on('a-A_BHaz',()=>msgA('Haz mostrado a los suscriptos'));
+on('a-A_BDup',()=>msgA('Evento duplicado como borrador'));
+on('a-A_BNue',()=>{S.tit=S.des=S.lug=S.req='';fill();msgA('Nuevo borrador')});
+[['Q30',30],['Q1h',60],['Q2h',120],['Q6h',360],['Q24',1440]].forEach(([n,m])=>on('a-A_'+n,()=>S.bn1=m));
+on('a-A_IniM',()=>S.bn1=Math.max(0,S.bn1-15));on('a-A_IniP',()=>S.bn1+=15);
+[['D30',30],['D1h',60],['D2h',120],['D3h',180],['D6h',360]].forEach(([n,m])=>on('a-A_'+n,()=>S.bn2=m));
+on('a-A_DurM',()=>S.bn2=Math.max(15,S.bn2-15));on('a-A_DurP',()=>S.bn2+=15);
+on('a-A_ZoM',()=>S.bn3--);on('a-A_ZoP',()=>S.bn3++);
+[['TPo',1],['TAv',2],['THz',4],['TVo',8]].forEach(([n,b])=>on('a-A_'+n,()=>S.op1^=b));
+on('a-A_AnM',()=>S.op3=Math.floor(S.op3/1000)*1000+Math.max(0,S.op3%1000-10));on('a-A_AnP',()=>S.op3+=10);
+[['Ta5',5],['Ta10',10],['Ta20',20]].forEach(([n,v])=>on('a-A_'+n,()=>S.op2=v*1000+S.op2%1000));
+[['Se30',30],['Se60',60],['Se120',120]].forEach(([n,v])=>on('a-A_'+n,()=>S.op2=Math.floor(S.op2/1000)*1000+v));
+on('a-A_MxM',()=>S.op3=Math.max(10,(S.op3/1000|0)-10)*1000+S.op3%1000);on('a-A_MxP',()=>S.op3+=10000);
+on('a-A_BAbr',()=>{msgA('Abriendo portal (requiere portal habilitado)');if((S.op1&1)&&S.est==2){S.abierto=true;S.nextTanda=now();reg('Abrio el portal');aviso('PORTAL ABIERTO: anotate en el Tablon de Eventos')}});
+on('a-A_BCer',()=>{S.abierto=false;S.tandaT=0;reg('Cerro el portal');msgA('Portal cerrado')});
+on('a-A_BVTp',()=>{if(S.retC&&now()-S.retT<3){S.retC=0;reg('Devolvio a los jugadores a su lugar');msgA('Jugadores devueltos a su ultimo lugar')}
+  else{S.retC=1;S.retT=now();msgA('Toca otra vez para devolver a todos')}});
+on('a-A_BPub',()=>{S.est=1;S.t0=now();S.seg=S.bn1*60;S.avisos={};reg('Publico el evento: '+S.tit);aviso('Nuevo evento: '+S.tit);msgA('Evento publicado')});
+on('a-A_BYa',()=>{S.est=1;S.t0=now();S.seg=0;reg('Inicio el evento ahora');msgA('Evento iniciado ahora')});
+on('a-A_BTer',()=>{if(S.confC==3&&now()-S.confT<3){S.confC=0;S.est=3;S.abierto=false;reg('Termino el evento');aviso('Termino el evento '+S.tit);msgA('Evento terminado')}
+  else{S.confC=3;S.confT=now();msgA('Toca otra vez para confirmar')}});
+on('a-A_BCan',()=>{if(S.confC==2&&now()-S.confT<3){S.confC=0;S.est=0;S.abierto=false;reg('Cancelo el evento');msgA('Evento cancelado')}
+  else{S.confC=2;S.confT=now();msgA('Toca otra vez para confirmar')}});
+/* teclas y controles del demo */
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;
+  if(e.key=='F1'){e.preventDefault();openJ($('L-jug').classList.contains('off'))}
+  else if(e.key=='e'||e.key=='E'){openA(true)}
+  else if(e.key=='Escape'){openJ(false);openA(false)}});
+on('cF1',()=>openJ($('L-jug').classList.contains('off')));on('cTab',()=>openA(true));
+on('cX1',()=>{speed=1;$('cX1').classList.add('on');$('cX60').classList.remove('on')});
+on('cX60',()=>{speed=60;$('cX60').classList.add('on');$('cX1').classList.remove('on')});
+// confirmaciones y mensajes usan tiempo real, no acelerado
+function loop(){const n=performance.now();const dt=(n-last)/1000;last=n;
+  const before=simT;simT+=dt*speed;
+  // las ventanas de 3 s / 6 s se miden en tiempo real
+  const corr=dt*(speed-1);S.msgJT+=corr;S.msgAT+=corr;S.confT+=corr;S.retT+=corr;if(S.tandaT)S.tandaT+=corr;
+  tick();pint();requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+</body></html>
