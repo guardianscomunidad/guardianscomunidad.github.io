@@ -67,7 +67,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:13px}
 <h1 class="gt">Guardians<span>Comunidad</span></h1>
 <div class="orn" style="margin-top:22px"><i></i><b></b><i></i></div>
 <div class="sub">Mods pagos y privados</div>
-<p>Mods hechos a mano para nuestra comunidad. Elegí un emblema, probá el demo como si estuvieras en el juego y descubrí qué hace cada uno.</p>
+<p>Mods hechos a mano para nuestra comunidad. Elegí un emblema, mirá el mod funcionando o probá su demo, y descubrí qué hace cada uno.</p>
 <div class="cta"><a class="btn g" href="#mods">Ver los mods</a><a class="btn o" href="#como">Cómo conseguirlos</a></div>
 </div>
 </header>
@@ -106,7 +106,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:13px}
 .corner{position:absolute;width:46px;height:46px;pointer-events:none}
 .corner path{fill:none;stroke:#f0c66a;stroke-width:2.5}
 .screen{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000 center/cover}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .play{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,rgba(0,0,0,.25),rgba(0,0,0,.72));transition:background .3s}
 .play:hover{background:radial-gradient(circle,rgba(0,0,0,.1),rgba(0,0,0,.6))}
 .play .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,#fff2c0,#d9a640 55%,#7a4e10);box-shadow:0 0 0 6px rgba(0,0,0,.4),0 0 50px rgba(255,190,80,.6);animation:pulse 2.4s ease-in-out infinite}
@@ -115,7 +115,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:13px}
 .hint{margin-top:14px;text-align:center;font-style:italic;color:#a89a7a;font-size:16.5px}
 </style>
 <section class="theater" id="theater"><div class="wrap">
-<div class="th-head"><div><div class="k">Demo jugable</div><h2 class="gt" id="tn"></h2></div><p id="tw"></p></div>
+<div class="th-head"><div><div class="k" id="tk">Demo jugable</div><h2 class="gt" id="tn"></h2></div><p id="tw"></p></div>
 <div class="frame">
 <svg class="corner" style="left:-6px;top:-6px" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29"/><path d="M10 43V18q0-8 8-8h25" opacity=".5"/></svg>
 <svg class="corner" style="right:-6px;top:-6px;transform:scaleX(-1)" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29"/><path d="M10 43V18q0-8 8-8h25" opacity=".5"/></svg>
@@ -153,6 +153,32 @@ nav .btn{min-height:40px;padding:0 18px;font-size:13px}
 </div></section>
 
 <style>
+.xtra{padding:30px 0 0}
+.xtra h3.sec{font-size:clamp(24px,3vw,32px);color:var(--gold);text-align:center;margin:0}
+.xtra .note{text-align:center;color:#b9ac8c;font-size:17px;margin:10px auto 24px;max-width:640px}
+.statg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}@media(max-width:620px){.statg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:16px 18px;border-radius:10px;background:linear-gradient(180deg,rgba(26,22,17,.95),rgba(11,10,8,.98));border:1px solid var(--line)}
+.stat b{display:block;font:800 34px 'Cinzel',serif;color:#fff0c4;line-height:1}
+.stat span{display:block;margin-top:6px;color:#ddd0b2;font-size:16px}
+.stat small{color:#a3967a;font-size:14.5px}
+.admg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.adm{padding:18px 20px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid #3a2e1a}
+.adm b{display:block;font:800 17px 'Cinzel',serif;color:var(--gold)}
+.adm span{display:block;margin-top:6px;color:#d4c7a6;font-size:16.5px;line-height:1.4}
+.galg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.shot{display:block;border-radius:10px;overflow:hidden;border:1px solid #3a2e1a;background:#0c0a07;text-decoration:none;transition:border-color .2s}
+.shot:hover,.shot:focus-visible{border-color:#c9a04e}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot span{display:block;padding:10px 14px;color:#d4c7a6;font-size:15.5px}
+.xblock{margin-top:48px}
+</style>
+<section class="xtra" id="xtra"><div class="wrap">
+<div class="xblock" id="stats"><h3 class="sec" id="stT"></h3><p class="note" id="stN"></p><div class="statg" id="stG"></div></div>
+<div class="xblock" id="admin"><h3 class="sec" id="adT"></h3><p class="note">Desde su propio panel, sin tocar archivos.</p><div class="admg" id="adG"></div></div>
+<div class="xblock" id="gal"><h3 class="sec">Capturas del video</h3><p class="note">Imágenes tomadas del video del mod. Tocá una para verla grande.</p><div class="galg" id="galG"></div></div>
+</div></section>
+
+<style>
 .buy{margin:56px auto 0;position:relative;overflow:hidden;border-radius:14px;padding:46px 34px;text-align:center;background:#0d0a07 url(hero.jpg) center 60%/cover;border:1px solid #8a6a2a;isolation:isolate}
 .buy::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,6,4,.82),rgba(8,6,4,.92))}
 .buy h2{font-size:clamp(26px,3.6vw,42px)}
@@ -169,7 +195,7 @@ footer{margin-top:70px;padding:36px 20px 44px;text-align:center;border-top:1px s
 <h2 class="gt" style="margin-top:16px">¿Lo querés en tu servidor?</h2>
 <p>Cada mod se adapta a tu comunidad: tus textos, tus enlaces y tu estilo. El precio se consulta por Discord.</p>
 <div class="steps3">
-<div class="s3"><b>1 · Elegí</b><span>Probá los demos y elegí el mod que querés.</span></div>
+<div class="s3"><b>1 · Elegí</b><span>Mirá los videos, probá los demos y elegí el mod que querés.</span></div>
 <div class="s3"><b>2 · Consultá</b><span>Escribinos por Discord y te pasamos el precio.</span></div>
 <div class="s3"><b>3 · Instalalo</b><span>Lo recibís privado por Steam Workshop, listo para tu servidor.</span></div>
 </div>
@@ -177,7 +203,7 @@ footer{margin-top:70px;padding:36px 20px 44px;text-align:center;border-top:1px s
 </div>
 </section>
 
-<footer>Guardians Comunidad · Los demos son simulaciones en el navegador de cómo se ve cada mod dentro de ARK. El demo de EventoAdmin está generado desde los widgets y la lógica del mod; los datos del evento son de ejemplo. Lobby y Obelisco son propuestas en desarrollo.</footer>
+<footer>Guardians Comunidad · El video de BanderasMOD muestra el mod funcionando en ARK. Los demos son simulaciones en el navegador de cómo se ve cada mod dentro de ARK. El demo de EventoAdmin está generado desde los widgets y la lógica del mod; los datos del evento son de ejemplo. Lobby y Obelisco son propuestas en desarrollo.</footer>
 
 <script>
 {
@@ -185,10 +211,21 @@ const IC = {
   evento:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/><circle cx="17" cy="18" r="3"/><path d="M17 16.5V18l1 .8"/></svg>',
   lobby:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l3-2 3 2v11M13 21V6l3-3 3 3v15"/><path d="M15.5 10h1M15.5 14h1M7.5 13h1"/></svg>',
   obelisco:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 6 12 10 9 6Z"/><path d="M10 11h4l2 10H8Z"/><path d="M12 13v2M11 17h2"/></svg>',
+  banderas:'<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#f0c66a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V2"/><path d="M5 3h13l-3 4.5 3 4.5H5"/><path d="M10 6.2c.8-.6 2-.5 2.5.4.4.8 0 1.6-.9 2"/><path d="M3 22h5"/></svg>',
   soon:'<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8a7a58" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   dot:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#f0c66a"/></svg>'
 };
 const MODS = [
+  {id:'banderas',name:'BanderasMOD',sub:'Conquista de territorio con impuesto y defensa',chip:['p','Pago'],video:'media/banderas/banderas.mp4',prev:'media/banderas/poster.jpg',
+   hint:'Video real del mod funcionando en ARK, 2 minutos.',
+   tag:'Reclamá. Cobrá. Defendé.',
+   what:'Las tribus plantan banderas para conquistar territorio. Si la bandera aguanta 30 minutos, ese terreno pasa a ser de la tribu y cobra un impuesto sobre todo lo que se farmea ahí, que llega a su baúl. Las demás tribus pueden atacarla para quitárselo. Todo se maneja desde la Estatua Padre, y los admins del servidor tienen su propio panel para ajustar las reglas.',
+   feats:['Hasta 10 banderas por tribu, una cada 2 horas','Territorio de 200 × 200 metros con la bandera en el centro','Conquista en 30 minutos: todo el servidor sabe dónde está la bandera','No se superponen con otro territorio, ni van en cuevas, bajo techo o en obeliscos','Impuesto por bandera de 3, 6, 9, 12 o 15 % de lo que se farmea ahí','Lo paga todo el que farmea en ese territorio, también tu tribu; se cambia cada 8 horas','Al entrar a tierra ajena ves de quién es y cuánto cobra','BaultA: un baúl por tribu, 150 espacios; si se llena, el impuesto se pierde','Cuando te atacan suena el cuerno para tu tribu y tus aliados','Reparación con E: 1 lingote por punto de vida, una vez por hora','Estandarte propio: 12 logos y 6 colores para todas tus banderas','«Mientras no estabas»: ataques, pérdidas y lo que recaudaste','Ranking de tribus: territorios, defensas y banderas destruidas'],
+   how:['Plantá tu bandera en un lugar libre: hasta 10 por tribu, una cada 2 horas','Aguantá 30 minutos: el servidor entero ve dónde está y puede venir a romperla','Conquistada, el territorio de 200 × 200 m cobra el impuesto que elijas','El impuesto se junta en la BaultA: vaciala antes de que se llene','Defendé y repará tus banderas; el cuerno avisa cuando te atacan','Manejá todo con E en la Estatua Padre: entran el líder y los admins de la tribu'],
+   req:['ARK: Survival Evolved, servidor dedicado','Panel InterfazAdmin para los admins del servidor','Entrega privada por Steam Workshop'],
+   stats:{title:'¿Cuánto aguanta una bandera?',note:'Lo que hace falta para romper una bandera de 3.000 de vida. El admin elige qué armas y criaturas le hacen daño.',items:[['60','cañonazos','Cañón'],['36','cargas','C4'],['72','bombas','Bomba casera'],['120','tiros','Catapulta'],['180','tiros','Balista'],['300','granadas','Granada'],['360','mordidas','Giganotosaurio'],['360','mordidas','Carcharodonto'],['360','golpes','Gólem de roca']]},
+   admin:{title:'Para los admins del servidor',items:[['InterfazAdmin','Un botón que solo ven los admins del servidor.'],['Protección','4, 6, 8 o 12 horas sin daño a las banderas; las conquistas quedan en pausa.'],['Todas las banderas','Buscás una tribu y borrás la que haga falta.'],['Raideo','Elegís con un clic qué armas, explosivos y criaturas rompen banderas.'],['Tus reglas','Límite de banderas, vida, tiempos y distancias.']]},
+   gallery:[['g6','Una tribu conquistando: aviso para todo el servidor'],['g18','Zona de 200 m: no se puede pisar con otro territorio'],['g24','Tus banderas: lugar, vida y estado de cada una'],['g36','Impuesto por bandera, de 3 a 15 %'],['g48','La BaultA, el baúl de la tribu'],['g84','Tu estandarte: 12 logos y 6 colores'],['g90','Mientras no estabas'],['g102','Protección activa (panel de admin)'],['g108','Raideo habilitado (panel de admin)']]},
   {id:'evento',name:'EventoAdmin',sub:'Eventos con avisos, suscripción y portal por tandas',chip:['p','Pago'],demo:'demos/evento.html',prev:'prev_evento.jpg',
    hint:'Usá la barra de abajo: "Jugador" (F1) abre la ventana del jugador y "Admin" (E) abre el panel del Tablón. Con x60 el tiempo corre más rápido. Probá Iniciar ya, Abrir portal y anotarte.',
    tag:'Organizá eventos que tus jugadores no se pierden.',
@@ -219,8 +256,20 @@ function show(id, scroll){
     + `<div class="em off"><span class="medal">${IC.soon}</span><h3>Próximamente</h3><small>Nuevos mods en desarrollo</small><span class="chip s">En camino</span></div>`;
   $('tn').textContent = m.name; $('tw').textContent = m.tag; $('hint').textContent = m.hint;
   $('screen').style.backgroundImage = `url(${m.prev})`;
-  $('screen').innerHTML = `<button class="play" type="button" id="play" aria-label="Probar el demo de ${esc(m.name)}"><span class="ring"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a1604"/></svg></span><b>Probar el demo</b></button>`;
-  $('play').onclick = () => { $('screen').innerHTML = `<iframe src="${m.demo}" title="Demo de ${esc(m.name)}"></iframe>`; };
+  const lbl = m.video ? 'Ver el video' : 'Probar el demo';
+  $('tk').textContent = m.video ? 'Video del mod' : 'Demo jugable';
+  $('screen').innerHTML = `<button class="play" type="button" id="play" aria-label="${lbl}: ${esc(m.name)}"><span class="ring"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a1604"/></svg></span><b>${lbl}</b></button>`;
+  $('play').onclick = () => { $('screen').innerHTML = m.video
+    ? `<video src="${m.video}" poster="${m.prev}" controls autoplay playsinline preload="auto" title="Video de ${esc(m.name)}"></video>`
+    : `<iframe src="${m.demo}" title="Demo de ${esc(m.name)}"></iframe>`; };
+  const st = m.stats, ad = m.admin, ga = m.gallery;
+  $('xtra').hidden = !(st||ad||ga);
+  $('stats').hidden = !st; $('admin').hidden = !ad; $('gal').hidden = !ga;
+  if (st) { $('stT').textContent = st.title; $('stN').textContent = st.note;
+    $('stG').innerHTML = st.items.map(([n,u,w])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(u)}</span><small>${esc(w)}</small></div>`).join(''); }
+  if (ad) { $('adT').textContent = ad.title;
+    $('adG').innerHTML = ad.items.map(([t,d])=>`<div class="adm"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join(''); }
+  if (ga) $('galG').innerHTML = ga.map(([f,c])=>`<a class="shot" href="media/${m.id}/${f}.jpg" target="_blank" rel="noopener"><img src="media/${m.id}/${f}.jpg" alt="${esc(c)}" loading="lazy" width="1280" height="720"><span>${esc(c)}</span></a>`).join('');
   $('what').textContent = m.what;
   $('feats').innerHTML = m.feats.map(f=>`<div class="feat">${IC.dot}<span>${esc(f)}</span></div>`).join('');
   $('steps').innerHTML = m.how.map((f,i)=>`<li data-n="${i+1}">${esc(f)}</li>`).join('');
@@ -229,7 +278,7 @@ function show(id, scroll){
 }
 $('sel').addEventListener('click', e => { const b=e.target.closest('.em[data-id]'); if(!b) return; if(location.hash!=='#'+b.dataset.id) location.hash=b.dataset.id; else show(b.dataset.id,true); });
 addEventListener('hashchange', () => { const h=location.hash.slice(1); if(MODS.some(m=>m.id===h)) show(h,true); });
-const h0 = location.hash.slice(1); show(MODS.some(m=>m.id===h0)?h0:'evento', false);
+const h0 = location.hash.slice(1); show(MODS.some(m=>m.id===h0)?h0:'banderas', false);
 $('emb').innerHTML = Array.from({length:16},(_,i)=>`<span class="ember" style="left:${(i*6.3+4)%100}%;animation-duration:${7+i%6}s;animation-delay:${(i*.55).toFixed(2)}s"></span>`).join('');
 }
 </script>
