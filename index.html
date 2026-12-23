@@ -170,9 +170,26 @@ nav .btn{min-height:40px;padding:0 18px;font-size:13px}
 .shot:hover,.shot:focus-visible{border-color:#c9a04e}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .shot span{display:block;padding:10px 14px;color:#d4c7a6;font-size:15.5px}
+.chest{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.chest{grid-template-columns:minmax(0,1fr)}}
+.chest img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #8a6a2a;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 40px rgba(240,170,60,.12)}
+.cpt{padding:16px 18px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid #3a2e1a;margin-bottom:12px}
+.cpt b{display:block;font:800 17px 'Cinzel',serif;color:var(--gold)}
+.cpt span{display:block;margin-top:6px;color:#d4c7a6;font-size:16.5px;line-height:1.45}
+.cpath{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.cstep{min-width:96px;padding:10px 12px;border-radius:8px;text-align:center;background:linear-gradient(180deg,#221a10,#120d08);border:1px solid #5b4523}
+.cstep b{display:block;font:800 15px 'Cinzel',serif;color:#f3dfae}
+.cstep small{color:#a89c86;font-size:13.5px}
+.cstep.top{border-color:#e8b04a;box-shadow:0 0 18px rgba(232,176,74,.35)}
+.cex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;max-width:900px;margin:0 auto}
+.cexc{padding:18px 20px;border-radius:10px;background:linear-gradient(180deg,#1c140c,#120d08);border:1px solid #5b4523}
+.cexc h4{margin:0;font:800 19px 'Cinzel',serif;color:#f3dfae}.cexc .r{font-size:14px;color:#a89c86;margin-top:2px}
+.cexc .r b{color:#e8b04a;font-weight:600}.cexc.ep{border-color:#8a6ab0}.cexc.ep .r b{color:#c7a8ff}
+.cexc ul{list-style:none;margin:12px 0 0;padding:0}.cexc li{padding:6px 0;border-top:1px solid #2b2115;color:#ddd0b2;font-size:16px}
 .xblock{margin-top:48px}
 </style>
 <section class="xtra" id="xtra"><div class="wrap">
+<div class="xblock" id="chestB"><h3 class="sec" id="chT"></h3><p class="note" id="chL"></p><div class="chest"><img id="chI" alt="" loading="lazy" width="1280" height="720"><div id="chP"></div></div><div class="cpath" id="chW"></div><p class="note" style="margin-top:34px">Así se ven dos de los cofres en el video. El contenido es un ejemplo: cada servidor arma el suyo.</p><div class="cex" id="chE"></div></div>
 <div class="xblock" id="stats"><h3 class="sec" id="stT"></h3><p class="note" id="stN"></p><div class="statg" id="stG"></div></div>
 <div class="xblock" id="admin"><h3 class="sec" id="adT"></h3><p class="note">Desde su propio panel, sin tocar archivos.</p><div class="admg" id="adG"></div></div>
 <div class="xblock" id="gal"><h3 class="sec">Capturas del video</h3><p class="note">Imágenes tomadas del video del mod. Tocá una para verla grande.</p><div class="galg" id="galG"></div></div>
@@ -216,16 +233,20 @@ const IC = {
   dot:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9l7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#f0c66a"/></svg>'
 };
 const MODS = [
-  {id:'banderas',name:'BanderasMOD',sub:'Conquista de territorio con impuesto y defensa',chip:['p','Pago'],video:'media/banderas/banderas.mp4',prev:'media/banderas/poster.jpg',
-   hint:'Video real del mod funcionando en ARK, 2 minutos.',
-   tag:'Reclamá. Cobrá. Defendé.',
-   what:'Las tribus plantan banderas para conquistar territorio. Si la bandera aguanta 30 minutos, ese terreno pasa a ser de la tribu y cobra un impuesto sobre todo lo que se farmea ahí, que llega a su baúl. Las demás tribus pueden atacarla para quitárselo. Todo se maneja desde la Estatua Padre, y los admins del servidor tienen su propio panel para ajustar las reglas.',
-   feats:['Hasta 10 banderas por tribu, una cada 2 horas','Territorio de 200 × 200 metros con la bandera en el centro','Conquista en 30 minutos: todo el servidor sabe dónde está la bandera','No se superponen con otro territorio, ni van en cuevas, bajo techo o en obeliscos','Impuesto por bandera de 3, 6, 9, 12 o 15 % de lo que se farmea ahí','Lo paga todo el que farmea en ese territorio, también tu tribu; se cambia cada 8 horas','Al entrar a tierra ajena ves de quién es y cuánto cobra','BaultA: un baúl por tribu, 150 espacios; si se llena, el impuesto se pierde','Cuando te atacan suena el cuerno para tu tribu y tus aliados','Reparación con E: 1 lingote por punto de vida, una vez por hora','Estandarte propio: 12 logos y 6 colores para todas tus banderas','«Mientras no estabas»: ataques, pérdidas y lo que recaudaste','Ranking de tribus: territorios, defensas y banderas destruidas'],
-   how:['Plantá tu bandera en un lugar libre: hasta 10 por tribu, una cada 2 horas','Aguantá 30 minutos: el servidor entero ve dónde está y puede venir a romperla','Conquistada, el territorio de 200 × 200 m cobra el impuesto que elijas','El impuesto se junta en la BaultA: vaciala antes de que se llene','Defendé y repará tus banderas; el cuerno avisa cuando te atacan','Manejá todo con E en la Estatua Padre: entran el líder y los admins de la tribu'],
+  {id:'banderas',name:'BanderasMOD',sub:'Territorio, impuesto, defensa y cofres',chip:['p','Pago'],video:'media/banderas/banderas.mp4?v=2',prev:'media/banderas/poster.jpg?v=2',
+   hint:'Video real del mod funcionando en ARK, 2 minutos. Nuevo: cofres por bandera en pie.',
+   tag:'Reclamá. Cobrá. Defendé. Ganá cofres.',
+   what:'Las tribus plantan banderas para conquistar territorio. Si la bandera aguanta 30 minutos, ese terreno pasa a ser de la tribu: cobra un impuesto sobre todo lo que se farmea ahí y, mientras siga en pie, cada 12 horas gana un cofre con premios. Las demás tribus pueden atacarla para quitárselo. Todo se maneja desde la Estatua Padre, y los admins del servidor tienen su propio panel para ajustar las reglas y armar el contenido de los cofres.',
+   feats:['Hasta 10 banderas por tribu, una cada 2 horas','Territorio de 200 × 200 metros con la bandera en el centro','Conquista en 30 minutos: todo el servidor sabe dónde está la bandera','No se superponen con otro territorio, ni van en cuevas, bajo techo o en obeliscos','Impuesto por bandera de 3, 6, 9, 12 o 15 % de lo que se farmea ahí','Lo paga todo el que farmea en ese territorio, también tu tribu; se cambia cada 8 horas','Al entrar a tierra ajena ves de quién es y cuánto cobra','BaultA: un baúl por tribu, 150 espacios, solo para el impuesto; si se llena, se pierde','Nuevo: cofres cada 12 horas de bandera en pie, 12 en total y cada vez mejores','Cuando te atacan suena el cuerno y avisa a tu tribu y a tus aliados','Reparación con E: 1 lingote por punto de vida, una vez por hora','Estandarte propio: 12 logos y 6 colores para todas tus banderas','«Mientras no estabas»: ataques, pérdidas y lo que recaudaste','Ranking de tribus: territorios, defensas y banderas destruidas'],
+   how:['Plantá tu bandera en un lugar libre: hasta 10 por tribu, una cada 2 horas','Aguantá 30 minutos: el servidor entero ve dónde está y puede venir a romperla','Cuando la tela llega arriba, el territorio de 200 × 200 m es tuyo y cobra el impuesto que elijas','El impuesto se junta en la BaultA: vaciala antes de que se llene','Cada 12 horas que la bandera sigue en pie, tu tribu gana un cofre: reclamalo en la Estatua Padre','Defendé y repará tus banderas; el cuerno avisa cuando te atacan'],
    req:['ARK: Survival Evolved, servidor dedicado','Panel InterfazAdmin para los admins del servidor','Entrega privada por Steam Workshop'],
-   stats:{title:'¿Cuánto aguanta una bandera?',note:'Lo que hace falta para romper una bandera de 3.000 de vida. El admin elige qué armas y criaturas le hacen daño.',items:[['60','cañonazos','Cañón'],['36','cargas','C4'],['72','bombas','Bomba casera'],['120','tiros','Catapulta'],['180','tiros','Balista'],['300','granadas','Granada'],['360','mordidas','Giganotosaurio'],['360','mordidas','Carcharodonto'],['360','golpes','Gólem de roca']]},
-   admin:{title:'Para los admins del servidor',items:[['InterfazAdmin','Un botón que solo ven los admins del servidor.'],['Protección','4, 6, 8 o 12 horas sin daño a las banderas; las conquistas quedan en pausa.'],['Todas las banderas','Buscás una tribu y borrás la que haga falta.'],['Raideo','Elegís con un clic qué armas, explosivos y criaturas rompen banderas.'],['Tus reglas','Límite de banderas, vida, tiempos y distancias.']]},
-   gallery:[['g6','Una tribu conquistando: aviso para todo el servidor'],['g18','Zona de 200 m: no se puede pisar con otro territorio'],['g24','Tus banderas: lugar, vida y estado de cada una'],['g36','Impuesto por bandera, de 3 a 15 %'],['g48','La BaultA, el baúl de la tribu'],['g84','Tu estandarte: 12 logos y 6 colores'],['g90','Mientras no estabas'],['g102','Protección activa (panel de admin)'],['g108','Raideo habilitado (panel de admin)']]},
+   chest:{title:'Los cofres del territorio',lead:'Cuanto más tiempo resiste tu bandera, mejores son los premios.',img:'g79',
+     pts:[['Uno cada 12 horas','Cada 12 horas que una bandera sigue en pie, la tribu gana un cofre. En la estatua ves hace cuánto está en pie cada bandera y cuántos cofres ganó.'],['Son 12, cada vez mejores','Del primero a las 12 horas al último a las 144 horas (6 días). Antes de reclamarlo ves qué puede tocar: ítems comunes, raros y épicos.'],['Reclamalo en la estatua','Solo el líder y los admins de la tribu reclaman los cofres, desde la Estatua Padre.'],['Colocalo donde quieras','El cofre se coloca en cualquier lugar y lo abre quien lo tenga en el inventario. El premio va directo al inventario y el cofre vacío desaparece.']],
+     ex:[['1. Madera','Común','A las 12 h',['Madera ×500','Piedra ×500','Fibra ×400','Flechas ×100']],['12. Celestial','Épico','A las 144 h',['Polímero ×600','Rifle de asalto ×1','Huevo fertilizado ×1','Carga C4 ×12','Elemento ×50']]],
+     path:[['Madera','12 h'],['Piedra','24 h'],['Hueso','36 h'],['Bronce','48 h'],['…','60 a 96 h'],['Realeza','108 h'],['Abismo','120 h'],['Volcán','132 h'],['Celestial','144 h']]},
+   stats:{title:'¿Cuánto aguanta una bandera?',note:'Lo que hace falta para romper una bandera de 3.000 de vida. El admin ajusta la vida y elige qué armas y criaturas le hacen daño.',items:[['60','cañonazos','Cañón'],['36','cargas','C4'],['72','bombas','Bomba casera'],['120','tiros','Catapulta'],['180','tiros','Balista'],['300','granadas','Granada'],['360','mordidas','Giganotosaurio'],['360','mordidas','Carcharodonto'],['360','golpes','Gólem de roca']]},
+   admin:{title:'Para los admins del servidor',items:[['InterfazAdmin','Un botón que solo ven los admins del servidor.'],['Protección','4, 6, 8 o 12 horas sin daño a las banderas; las conquistas quedan en pausa y todos ven el tiempo que falta.'],['Todas las banderas','Buscás una tribu y borrás la que haga falta.'],['Raideo','Elegís con un clic qué armas, explosivos, armas Tek y criaturas rompen banderas.'],['Tus reglas','Banderas por tribu, vida, tiempo de conquista, esperas, tamaño del territorio y distancia libre.'],['Contenido de los cofres','Armás el premio de cada uno de los 12 cofres tocando ítems de tu inventario: cantidad, rareza y cuántos salen. El porcentaje se calcula solo, y podés probar el cofre antes.'],['Cofres de cada tribu','Le das un cofre a una tribu o reiniciás su progreso.']]},
+   gallery:[['g9','Una tribu conquistando: aviso para todo el servidor'],['g21','Zona de 200 m: no se puede pisar con otro territorio'],['g25','Tus banderas: lugar, vida y estado de cada una'],['g31','Impuesto por bandera, de 3 a 15 %'],['g41','La BaultA, el baúl de la tribu'],['g61','Mientras no estabas'],['g77','Los 12 cofres, cada vez mejores'],['g79','Cofres del territorio en la Estatua Padre'],['g93','El premio va directo al inventario'],['g99','Protección del servidor (panel de admin)'],['g107','Ajustes: tus reglas (panel de admin)'],['g111','Armás el premio de cada cofre (panel de admin)']]},
   {id:'evento',name:'EventoAdmin',sub:'Eventos con avisos, suscripción y portal por tandas',chip:['p','Pago'],demo:'demos/evento.html',prev:'prev_evento.jpg',
    hint:'Usá la barra de abajo: "Jugador" (F1) abre la ventana del jugador y "Admin" (E) abre el panel del Tablón. Con x60 el tiempo corre más rápido. Probá Iniciar ya, Abrir portal y anotarte.',
    tag:'Organizá eventos que tus jugadores no se pierden.',
@@ -262,14 +283,20 @@ function show(id, scroll){
   $('play').onclick = () => { $('screen').innerHTML = m.video
     ? `<video src="${m.video}" poster="${m.prev}" controls autoplay playsinline preload="auto" title="Video de ${esc(m.name)}"></video>`
     : `<iframe src="${m.demo}" title="Demo de ${esc(m.name)}"></iframe>`; };
-  const st = m.stats, ad = m.admin, ga = m.gallery;
-  $('xtra').hidden = !(st||ad||ga);
+  const st = m.stats, ad = m.admin, ga = m.gallery, ch = m.chest;
+  $('xtra').hidden = !(st||ad||ga||ch);
+  $('chestB').hidden = !ch;
+  if (ch) { $('chT').textContent = ch.title; $('chL').textContent = ch.lead;
+    $('chI').src = `media/${m.id}/${ch.img}.jpg?v=2`; $('chI').alt = ch.title;
+    $('chP').innerHTML = ch.pts.map(([t,d])=>`<div class="cpt"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+    $('chE').innerHTML = (ch.ex||[]).map(([n,r,h,it])=>`<div class="cexc${r==='Épico'?' ep':''}"><h4>${esc(n)}</h4><div class="r"><b>${esc(r)}</b> · ${esc(h)}</div><ul>${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+    $('chW').innerHTML = ch.path.map(([n,h],i,a)=>`<div class="cstep${i===a.length-1?' top':''}"><b>${esc(n)}</b><small>${esc(h)}</small></div>`).join(''); }
   $('stats').hidden = !st; $('admin').hidden = !ad; $('gal').hidden = !ga;
   if (st) { $('stT').textContent = st.title; $('stN').textContent = st.note;
     $('stG').innerHTML = st.items.map(([n,u,w])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(u)}</span><small>${esc(w)}</small></div>`).join(''); }
   if (ad) { $('adT').textContent = ad.title;
     $('adG').innerHTML = ad.items.map(([t,d])=>`<div class="adm"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join(''); }
-  if (ga) $('galG').innerHTML = ga.map(([f,c])=>`<a class="shot" href="media/${m.id}/${f}.jpg" target="_blank" rel="noopener"><img src="media/${m.id}/${f}.jpg" alt="${esc(c)}" loading="lazy" width="1280" height="720"><span>${esc(c)}</span></a>`).join('');
+  if (ga) $('galG').innerHTML = ga.map(([f,c])=>`<a class="shot" href="media/${m.id}/${f}.jpg?v=2" target="_blank" rel="noopener"><img src="media/${m.id}/${f}.jpg?v=2" alt="${esc(c)}" loading="lazy" width="1280" height="720"><span>${esc(c)}</span></a>`).join('');
   $('what').textContent = m.what;
   $('feats').innerHTML = m.feats.map(f=>`<div class="feat">${IC.dot}<span>${esc(f)}</span></div>`).join('');
   $('steps').innerHTML = m.how.map((f,i)=>`<li data-n="${i+1}">${esc(f)}</li>`).join('');
